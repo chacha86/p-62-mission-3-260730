@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 public interface AnswerRepository extends JpaRepository<Answer, Integer> {
+
     Page<Answer> findAll(@NonNull Pageable pageable);
 
     @Query(value = """

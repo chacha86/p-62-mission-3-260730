@@ -1,15 +1,15 @@
 package com.mysite.sbb.domain.answer.content.entity;
 
+import com.mysite.sbb.domain.answer.reply.entity.AnswerReply;
 import com.mysite.sbb.domain.question.content.entity.Question;
 import com.mysite.sbb.domain.user.entity.SiteUser;
 import com.mysite.sbb.global.entity.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 @Getter
@@ -27,6 +27,11 @@ public class Answer extends BaseEntity {
 
     @ManyToMany
     Set<SiteUser> voters;
+
+    @OneToMany(mappedBy = "answer",
+                cascade = CascadeType.ALL,
+                orphanRemoval = true)
+    private List<AnswerReply> answerReplies = new ArrayList<>();
 
     public Answer() {}
 

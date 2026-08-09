@@ -1,6 +1,7 @@
 package com.mysite.sbb.domain.question.content.entity;
 
 import com.mysite.sbb.domain.answer.content.entity.Answer;
+import com.mysite.sbb.domain.question.reply.entity.QuestionReply;
 import com.mysite.sbb.domain.user.entity.SiteUser;
 import com.mysite.sbb.global.entity.BaseEntity;
 import jakarta.persistence.*;
@@ -31,6 +32,11 @@ public class Question extends BaseEntity {
 
     @ManyToMany
     Set<SiteUser> voters;
+
+    @OneToMany(mappedBy = "question",
+                cascade = CascadeType.ALL,
+                orphanRemoval = true)
+    private List<QuestionReply> questionReplies = new ArrayList<>();
 
     public Question() {}
 

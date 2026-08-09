@@ -1,23 +1,21 @@
 package com.mysite.sbb.domain.answer.content.controller;
 
-import com.mysite.sbb.domain.answer.content.service.AnswerService;
 import com.mysite.sbb.domain.answer.content.dto.AnswerForm;
 import com.mysite.sbb.domain.answer.content.entity.Answer;
+import com.mysite.sbb.domain.answer.content.service.AnswerService;
 import com.mysite.sbb.domain.question.content.entity.Question;
 import com.mysite.sbb.domain.question.content.service.QuestionService;
 import com.mysite.sbb.domain.user.entity.SiteUser;
 import com.mysite.sbb.domain.user.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.security.Principal;
@@ -46,6 +44,17 @@ public class AnswerController {
         Answer answer = answerService.create(question, answerForm.getContent(), siteUser);
         return String.format("redirect:/question/detail/%s#answer_%s",
                 question.getId(), answer.getId());
+    }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/list")
+    public String list(Model model,
+                       @RequestParam(value = "page", defaultValue = "0") int page,
+                       @RequestParam(value = "kw", defaultValue = "") String keyword) {
+        Page<Answer> paging = answerService.getList(page, keyword);
+        model.addAttribute("paging", paging);
+        model.addAttribute("kw", keyword);
+        return "answer_list";
     }
 
     @PreAuthorize("isAuthenticated()")

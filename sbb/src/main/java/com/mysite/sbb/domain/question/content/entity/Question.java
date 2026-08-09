@@ -2,14 +2,11 @@ package com.mysite.sbb.domain.question.content.entity;
 
 import com.mysite.sbb.domain.answer.content.entity.Answer;
 import com.mysite.sbb.domain.user.entity.SiteUser;
+import com.mysite.sbb.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -17,23 +14,12 @@ import java.util.Set;
 @Getter
 @Setter
 @Entity
-@EntityListeners(AuditingEntityListener.class)
-public class Question {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
-
+public class Question extends BaseEntity {
     @Column(length = 200)
     private String subject;
 
     @Column(columnDefinition = "TEXT")
     private String content;
-
-    @CreatedDate
-    private LocalDateTime createdDate;
-
-    @LastModifiedDate
-    private LocalDateTime modifiedDate;
 
     @OneToMany(mappedBy = "question",
                 cascade = CascadeType.ALL,
@@ -57,10 +43,5 @@ public class Question {
     public void modify(String subject, String content) {
         this.subject = subject;
         this.content = content;
-    }
-
-    public void addAnswer(Answer a) {
-        this.answers.add(a);
-        a.setQuestion(this);
     }
 }

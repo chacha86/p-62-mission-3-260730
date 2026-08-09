@@ -25,6 +25,14 @@ public class QuestionReply extends BaseEntity {
     @ManyToMany
     private Set<SiteUser> voters;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     private Question question;
+
+    public QuestionReply() {}
+
+    public QuestionReply(String content, SiteUser author, Question question) {
+        this.content = content;
+        this.author = author;
+        this.question = question;
+    }
 }

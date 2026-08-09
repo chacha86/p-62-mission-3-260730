@@ -9,12 +9,10 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.Set;
 
 @Getter
-@Setter
 @Entity
 public class AnswerReply extends BaseEntity {
     @Column(length = 200)
@@ -36,5 +34,9 @@ public class AnswerReply extends BaseEntity {
         this.content = content;
         this.author = author;
         this.answer = answer;
+    }
+
+    public void modify(String content) {
+        this.content = content;
     }
 }

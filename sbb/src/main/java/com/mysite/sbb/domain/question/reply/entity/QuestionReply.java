@@ -10,6 +10,7 @@ import jakarta.persistence.ManyToOne;
 import lombok.Builder;
 import lombok.Getter;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Getter
@@ -22,7 +23,7 @@ public class QuestionReply extends BaseEntity {
     private SiteUser author;
 
     @ManyToMany
-    private Set<SiteUser> voters;
+    private final Set<SiteUser> voters = new HashSet<>();
 
     @ManyToOne(optional = false)
     private Question question;

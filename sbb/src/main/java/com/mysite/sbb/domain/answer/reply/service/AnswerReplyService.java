@@ -7,6 +7,8 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class AnswerReplyService {
@@ -26,14 +28,19 @@ public class AnswerReplyService {
         return answerReplyRepository.findById(id).orElseThrow();
     }
 
+    public List<AnswerReply> getList() {
+        return answerReplyRepository.findAll();
+    }
+
     @Transactional
-    public AnswerReply modify(AnswerReply answerReply, AnswerReplyRequest request) {
+    public AnswerReply modify(Integer id, AnswerReplyRequest request) {
+        AnswerReply answerReply = get(id);
         answerReply.modify(request.content());
         return answerReplyRepository.save(answerReply);
     }
 
     @Transactional
-    public void delete(AnswerReply answerReply) {
-        answerReplyRepository.delete(answerReply);
+    public void delete(Integer id) {
+        answerReplyRepository.delete(get(id));
     }
 }

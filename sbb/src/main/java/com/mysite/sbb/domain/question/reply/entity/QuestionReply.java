@@ -7,6 +7,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -30,6 +31,7 @@ public class QuestionReply extends BaseEntity {
 
     public QuestionReply() {}
 
+    @Builder
     public QuestionReply(String content, SiteUser author, Question question) {
         this.content = content;
         this.author = author;

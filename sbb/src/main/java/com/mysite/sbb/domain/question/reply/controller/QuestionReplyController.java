@@ -31,8 +31,7 @@ public class QuestionReplyController {
     @GetMapping("/{id}")
     public ResponseEntity<QuestionReplyResponse> detail(
             @PathVariable Integer id) {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(QuestionReplyResponse.from(
+        return ResponseEntity.ok(QuestionReplyResponse.from(
                         questionReplyService.get(id)));
     }
 
@@ -42,8 +41,7 @@ public class QuestionReplyController {
         List<QuestionReplyResponse> responses = questionReplyService.getList().stream()
                 .map(QuestionReplyResponse::from)
                 .toList();
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(responses);
+        return ResponseEntity.ok(responses);
     }
 
     @PreAuthorize("isAuthenticated()")

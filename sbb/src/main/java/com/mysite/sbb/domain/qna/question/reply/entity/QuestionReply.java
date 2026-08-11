@@ -16,10 +16,10 @@ import java.util.Set;
 @Getter
 @Entity
 public class QuestionReply extends BaseEntity {
-    @Column(length = 200)
+    @Column(nullable = false, length = 200)
     private String content;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     private SiteUser author;
 
     @ManyToMany

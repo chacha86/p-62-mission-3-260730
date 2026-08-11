@@ -33,7 +33,7 @@ public class QuestionService {
         return questionRepository.findAllByKeyword(keyword, pageable);
     }
 
-    public Question getQuestion(Integer id) {
+    public Question getQuestion(Long id) {
         return questionRepository.findById(id).orElseThrow(() ->
                 new DataNotFoundException("question not found"));
     }

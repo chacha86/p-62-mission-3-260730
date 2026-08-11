@@ -39,7 +39,7 @@ public class QuestionController {
     }
 
     @GetMapping(value = "/detail/{id}")
-    public String detail(Model model, @PathVariable("id") Integer id,
+    public String detail(Model model, @PathVariable("id") Long id,
                          AnswerForm answerForm) {
         Question question = this.questionService.getQuestion(id);
         model.addAttribute("question", question);
@@ -69,7 +69,7 @@ public class QuestionController {
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/modify/{id}")
     public String questionModify(QuestionForm questionForm,
-                                 @PathVariable("id") Integer id,
+                                 @PathVariable("id") Long id,
                                  Principal principal) {
         Question question = questionService.getQuestion(id);
         if (!question.getAuthor().getUsername().equals(principal.getName())) {
@@ -84,7 +84,7 @@ public class QuestionController {
     public String questionModify(@Valid QuestionForm questionForm,
                                  BindingResult bindingResult,
                                  Principal principal,
-                                 @PathVariable("id") Integer id) {
+                                 @PathVariable("id") Long id) {
         if (bindingResult.hasErrors()) return "question_form";
         Question question = questionService.getQuestion(id);
         if (!question.getAuthor().getUsername().equals(principal.getName())) {
@@ -100,7 +100,7 @@ public class QuestionController {
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/delete/{id}")
     public String questionDelete(Principal principal,
-                                 @PathVariable("id") Integer id) {
+                                 @PathVariable("id") Long id) {
         Question question = questionService.getQuestion(id);
         if (!question.getAuthor().getUsername().equals(principal.getName())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
@@ -113,7 +113,7 @@ public class QuestionController {
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/vote/{id}")
     public String questionVote(Principal principal,
-                                @PathVariable("id") Integer id) {
+                                @PathVariable("id") Long id) {
         Question question = questionService.getQuestion(id);
         SiteUser siteUser = userService.getUser(principal.getName());
         questionService.vote(question, siteUser);

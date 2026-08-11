@@ -6,7 +6,7 @@ import com.mysite.sbb.global.config.CommonUtil;
 import java.time.format.DateTimeFormatter;
 
 public record QuestionReplyResponse(
-        Integer id,
+        Long id,
         String content,
         String authorEmail,
         String createdDate,

@@ -24,7 +24,7 @@ public class QuestionReplyService {
         return questionReplyRepository.save(questionReply);
     }
 
-    public QuestionReply get(Integer id) {
+    public QuestionReply get(Long id) {
         return questionReplyRepository.findById(id).orElseThrow();
     }
 
@@ -33,14 +33,14 @@ public class QuestionReplyService {
     }
 
     @Transactional
-    public QuestionReply modify(Integer id, QuestionReplyRequest request) {
+    public QuestionReply modify(Long id, QuestionReplyRequest request) {
         QuestionReply questionReply = get(id);
         questionReply.modify(request.content());
         return questionReplyRepository.save(questionReply);
     }
 
     @Transactional
-    public void delete(Integer id) {
+    public void delete(Long id) {
         questionReplyRepository.delete(get(id));
     }
 }

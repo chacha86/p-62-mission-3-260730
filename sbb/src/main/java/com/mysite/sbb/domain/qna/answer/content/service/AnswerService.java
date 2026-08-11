@@ -27,7 +27,7 @@ public class AnswerService {
         return this.answerRepository.save(answer);
     }
 
-    public Answer getAnswer(Integer id) {
+    public Answer getAnswer(Long id) {
         return answerRepository.findById(id).orElseThrow(() ->
                 new DataNotFoundException("answer를 찾을 수 없습니다."));
     }

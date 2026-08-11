@@ -29,7 +29,7 @@ public class AnswerReplyController {
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/{id}")
     public ResponseEntity<AnswerReplyResponse> detail(
-            @PathVariable Integer id) {
+            @PathVariable Long id) {
         return ResponseEntity.ok(AnswerReplyResponse.from(
                 answerReplyService.get(id)));
     }
@@ -46,7 +46,7 @@ public class AnswerReplyController {
     @PreAuthorize("isAuthenticated()")
     @PatchMapping("/modify/{id}")
     public ResponseEntity<AnswerReplyResponse> modify(
-            @PathVariable Integer id,
+            @PathVariable Long id,
             @RequestBody AnswerReplyRequest request) {
         return ResponseEntity.ok(AnswerReplyResponse.from(
                 answerReplyService.modify(id, request)));
@@ -54,7 +54,7 @@ public class AnswerReplyController {
 
     @PreAuthorize("isAuthenticated()")
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Integer id) {
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
         answerReplyService.delete(id);
         return ResponseEntity.ok().build();
     }

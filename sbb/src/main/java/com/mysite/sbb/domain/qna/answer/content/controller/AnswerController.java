@@ -40,7 +40,7 @@ public class AnswerController {
             return "answer_form";
         }
         Question question = this.questionService.getQuestion(id);
-        SiteUser siteUser = userService.getUser(principal.getName());
+        SiteUser siteUser = userService.getUserByUsername(principal.getName());
         Answer answer = answerService.create(question, answerForm.getContent(), siteUser);
         return String.format("redirect:/question/detail/%s#answer_%s",
                 question.getId(), answer.getId());
@@ -104,7 +104,7 @@ public class AnswerController {
     @GetMapping("/vote/{id}")
     public String answerVote(Principal principal, @PathVariable("id") Long id) {
         Answer answer = answerService.getAnswer(id);
-        SiteUser siteUser = userService.getUser(principal.getName());
+        SiteUser siteUser = userService.getUserByUsername(principal.getName());
         answerService.vote(answer, siteUser);
         return String.format("redirect:/question/detail/%s",
                 answer.getQuestion().getId());

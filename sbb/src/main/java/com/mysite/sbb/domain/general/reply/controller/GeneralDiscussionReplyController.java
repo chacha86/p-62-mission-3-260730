@@ -18,8 +18,8 @@ import java.util.List;
 public class GeneralDiscussionReplyController {
     private final GeneralDiscussionService service;
 
-    @PostMapping("/")
-    public ResponseEntity<GeneralDiscussionReplyResponse> createReply(
+    @PostMapping("")
+    public ResponseEntity<String> createReply(
             @PathVariable Long contentId,
             @RequestBody GeneralDiscussionReplyRequest request) {
         GeneralDiscussionReply reply = service.addReply(contentId, request);
@@ -30,12 +30,12 @@ public class GeneralDiscussionReplyController {
                 .toUri();
 
         return ResponseEntity.created(location).body(
-                GeneralDiscussionReplyResponse.from(reply)
-        );
+                GeneralDiscussionReplyResponse.from(reply).toString());
     }
 
     @GetMapping("/{replyId}")
-    public ResponseEntity<GeneralDiscussionReplyResponse> getReply(@PathVariable Long contentId, @PathVariable Long replyId) {
+    public ResponseEntity<GeneralDiscussionReplyResponse> getReply(
+            @PathVariable Long contentId, @PathVariable Long replyId) {
         GeneralDiscussionReply reply = service.getRelay(contentId, replyId);
         return ResponseEntity.ok(GeneralDiscussionReplyResponse.from(reply));
     }
@@ -48,5 +48,20 @@ public class GeneralDiscussionReplyController {
                         .map(GeneralDiscussionReplyResponse::from)
                         .toList();
         return ResponseEntity.ok(replies);
+    }
+
+    @PatchMapping("/{replyId}")
+    public ResponseEntity<GeneralDiscussionReplyResponse> updateReply(
+            @PathVariable Long contentId, @PathVariable Long replyId,
+            @RequestBody GeneralDiscussionReplyRequest request) {
+        GeneralDiscussionReply reply = service.updateReply(contentId, replyId, request);
+        return ResponseEntity.ok(GeneralDiscussionReplyResponse.from(reply));
+    }
+
+    @DeleteMapping("/{replyId}")
+    public ResponseEntity<Void> deleteReply(
+            @PathVariable Long contentId, @PathVariable Long replyId) {
+        service.deleteReply(contentId, replyId);
+        return ResponseEntity.noContent().build();
     }
 }

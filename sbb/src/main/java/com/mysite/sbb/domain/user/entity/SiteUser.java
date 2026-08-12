@@ -3,11 +3,14 @@ package com.mysite.sbb.domain.user.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
-import lombok.Setter;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.LocalDateTime;
 
 @Getter
-@Setter
 @Entity
+@EntityListeners(AuditingEntityListener.class)
 public class SiteUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,6 +25,9 @@ public class SiteUser {
 
     @Column(nullable = false, unique = true)
     private String email;
+
+    @CreatedDate
+    private LocalDateTime createDate;
 
     public SiteUser() {}
 

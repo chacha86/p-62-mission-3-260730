@@ -58,7 +58,7 @@ public class QuestionController {
                                  BindingResult bindingResult,
                                  Principal principal) {
         if (bindingResult.hasErrors()) return "question_form";
-        SiteUser siteUser = this.userService.getUser(principal.getName());
+        SiteUser siteUser = this.userService.getUserByUsername(principal.getName());
         this.questionService.create(
                 questionForm.getSubject(),
                 questionForm.getContent(),
@@ -115,7 +115,7 @@ public class QuestionController {
     public String questionVote(Principal principal,
                                 @PathVariable("id") Long id) {
         Question question = questionService.getQuestion(id);
-        SiteUser siteUser = userService.getUser(principal.getName());
+        SiteUser siteUser = userService.getUserByUsername(principal.getName());
         questionService.vote(question, siteUser);
         return String.format("redirect:/question/detail/%d", id);
     }

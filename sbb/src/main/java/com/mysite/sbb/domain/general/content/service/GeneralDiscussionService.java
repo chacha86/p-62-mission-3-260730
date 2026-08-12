@@ -65,4 +65,19 @@ public class GeneralDiscussionService {
     public List<GeneralDiscussionReply> getRepliesByContentId(Long contentId) {
         return getDiscussion(contentId).getReplies();
     }
+
+    @Transactional
+    public GeneralDiscussionReply updateReply(Long contentId, Long replyId,
+                                              GeneralDiscussionReplyRequest request) {
+        GeneralDiscussion discussion = getDiscussion(contentId);
+        GeneralDiscussionReply reply = discussion.getReply(replyId);
+        reply.modify(request.content());
+        return reply;
+    }
+
+    @Transactional
+    public void deleteReply(Long contentId, Long replyId) {
+        GeneralDiscussion discussion = getDiscussion(contentId);
+        discussion.deleteReply(replyId);
+    }
 }

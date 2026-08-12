@@ -61,4 +61,8 @@ public class GeneralDiscussion extends BaseEntity {
                 .findFirst()
                 .orElseThrow();
     }
+
+    public void deleteReply(Long replyId) {
+        replies.removeIf(reply -> reply.getId().equals(replyId));
+    }
 }

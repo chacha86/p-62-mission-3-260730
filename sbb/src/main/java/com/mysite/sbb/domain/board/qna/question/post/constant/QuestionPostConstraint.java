@@ -1,8 +1,12 @@
 package com.mysite.sbb.domain.board.qna.question.post.constant;
 
 public final class QuestionPostConstraint {
-    public static final String QUESTION_POST_ROOT_URL = "/api/v1/qna/questions";
+    public static final String API_VERSION_URL = "/api/v1";
+    public static final String QUESTION_POST_URL = "/questions";
     public static final String ID_PATH_VARIABLE_URL = "/{id}";
+
+    public static final String QUESTION_POST_ROOT_URL =
+            API_VERSION_URL + QUESTION_POST_URL;
 
     public static final int TITLE_MIN_LENGTH = 5;
     public static final int TITLE_MAX_LENGTH = 200;

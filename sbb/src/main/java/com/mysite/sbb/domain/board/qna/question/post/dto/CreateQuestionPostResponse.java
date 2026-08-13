@@ -8,7 +8,7 @@ public record CreateQuestionPostResponse(
         Long id,
         String title,
         String content,
-        String author,
+        Long authorId,
         LocalDateTime createdDate,
         LocalDateTime modifiedDate
 ) {
@@ -17,7 +17,7 @@ public record CreateQuestionPostResponse(
                 post.getId(),
                 post.getTitle(),
                 post.getContent(),
-                post.getAuthor(),
+                post.getAuthorId(),
                 post.getCreatedDate(),
                 post.getModifiedDate()
         );

@@ -21,12 +21,13 @@ public class QuestionPostService {
         return repository.save(request.toEntity());
     }
 
-    public QuestionPost getPost(Long id) {
-        return findById(id);
+    public QuestionPost findById(Long id) {
+        return repository.findById(id).orElseThrow(() ->
+                new NoSuchElementException("해당 게시글이 존재하지 않습니다."));
     }
 
-    public List<QuestionPost> getAllPosts() {
-        return repository.findAll();
+    public List<QuestionPost> findAll() {
+        return repository.findAllByOrderByCreatedDateDesc();
     }
 
     @Transactional
@@ -36,11 +37,7 @@ public class QuestionPostService {
         return repository.save(post);
     }
 
-    private QuestionPost findById(Long id) {
-        return repository.findById(id).orElseThrow(() ->
-                new NoSuchElementException("해당 게시글이 존재하지 않습니다."));
-    }
-
+    @Transactional
     public void deletePost(Long id) {
         repository.deleteById(id);
     }

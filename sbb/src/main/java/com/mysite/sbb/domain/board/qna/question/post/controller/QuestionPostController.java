@@ -22,7 +22,7 @@ public class QuestionPostController {
     @GetMapping
     public ResponseEntity<List<GetQuestionPostResponse>> getQuestionPosts() {
         List<GetQuestionPostResponse> responses =
-                service.getAllPosts().stream()
+                service.findAll().stream()
                         .map(GetQuestionPostResponse::from)
                         .toList();
         return ResponseEntity.ok().body(responses);
@@ -38,7 +38,7 @@ public class QuestionPostController {
 
     @GetMapping(QuestionPostConstraint.ID_PATH_VARIABLE_URL)
     public ResponseEntity<GetQuestionPostResponse> getQuestionPost(@PathVariable Long id) {
-        QuestionPost post = service.getPost(id);
+        QuestionPost post = service.findById(id);
         return ResponseEntity.ok().body(GetQuestionPostResponse.from(post));
     }
 

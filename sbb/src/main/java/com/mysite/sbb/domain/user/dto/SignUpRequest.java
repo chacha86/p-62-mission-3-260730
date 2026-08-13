@@ -1,0 +1,35 @@
+package com.mysite.sbb.domain.user.dto;
+
+import com.mysite.sbb.domain.user.entity.SiteUser;
+import com.mysite.sbb.global.security.password.annotation.PasswordMatch;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+import static com.mysite.sbb.domain.user.constant.UserConstraint.*;
+
+@PasswordMatch
+public record SignUpRequest(
+        @NotBlank(message = USERNAME_BLANK_ERROR)
+        @Size(min = USERNAME_MIN_LENGTH, max = USERNAME_MAX_LENGTH,
+                message = USERNAME_LENGTH_ERROR)
+        String username,
+
+        @NotBlank(message = PASSWORD_BLANK_ERROR)
+        @Size(min = PASSWORD_MIN_LENGTH, max = PASSWORD_MAX_LENGTH,
+                message = PASSWORD_LENGTH_ERROR)
+        String password,
+
+        @NotBlank(message = PASSWORD_BLANK_ERROR)
+        @Size(min = PASSWORD_MIN_LENGTH, max = PASSWORD_MAX_LENGTH,
+                message = PASSWORD_LENGTH_ERROR)
+        String confirmPassword,
+
+        @NotBlank(message = EMAIL_BLANK_ERROR)
+        @Email(message = EMAIL_FORMAT_ERROR)
+        String email
+) {
+    public SiteUser toEntity() {
+        return new SiteUser(username, password, email);
+    }
+}

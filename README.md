@@ -2,6 +2,7 @@
 
 ## 구현 목표
 
+* **기존 기능 스스로 되살려보기**
 * **답변 페이징 및 정렬 기능 추가**
 * **댓글 기능 추가**
 * **카테고리 추가**
@@ -14,6 +15,6 @@
 
 ## 현재 진행 중인 내용
 
-* 답변 페이징 백엔드 로직 구현 완료.
-* `answer_list.html` 템플릿 구현 필요. (RestController 방식으로 완전히 리팩토링해버릴까?)
-* 댓글 기능을 위한 각종 엔티티, DTO, Repository, Service, Controller 구현 완료.
+* 기존 기능을 되살려보자. 무엇부터 해야할까?
+* 우선 프론트엔드는 백엔드를 구현하고 나서 하는 걸로.
+* Question, Answer, Vote, Comment, SiteUser, GeneralDiscussion...

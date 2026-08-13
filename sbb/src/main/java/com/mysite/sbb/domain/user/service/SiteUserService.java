@@ -18,7 +18,7 @@ public class SiteUserService {
     private final PasswordEncoder pwdEncoder;
 
     @Transactional
-    public SiteUser signup(SignUpRequest request) {
+    public SiteUser signUp(SignUpRequest request) {
         if (repository.existsByEmail(request.email())) {
             throw new DuplicateKeyException(
                     UserConstraint.EMAIL_DUPLICATE_ERROR);
@@ -26,7 +26,7 @@ public class SiteUserService {
         return repository.save(request.toEntity());
     }
 
-    public SiteUser signin(SignInRequest request) {
+    public SiteUser signIn(SignInRequest request) {
         SiteUser user = findByEmail(request.email());
         if (pwdEncoder.matches(request.password(), user.getPassword())) {
             return user;

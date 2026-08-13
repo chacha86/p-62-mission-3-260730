@@ -1,7 +1,10 @@
 package com.mysite.sbb.domain.user.controller;
 
 import com.mysite.sbb.domain.user.constant.UserConstraint;
-import com.mysite.sbb.domain.user.dto.*;
+import com.mysite.sbb.domain.user.dto.SessionUser;
+import com.mysite.sbb.domain.user.dto.SignInRequest;
+import com.mysite.sbb.domain.user.dto.SignUpRequest;
+import com.mysite.sbb.domain.user.dto.SignUpResponse;
 import com.mysite.sbb.domain.user.entity.SiteUser;
 import com.mysite.sbb.domain.user.entity.UserRole;
 import com.mysite.sbb.domain.user.service.SiteUserService;
@@ -11,10 +14,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -28,10 +28,11 @@ public class SiteUserController {
     }
 
     @PostMapping(UserConstraint.SIGN_UP_URL)
-    public ResponseEntity<SignUpResponse> signup(@Valid SignUpRequest request) {
+    public ResponseEntity<SignUpResponse> signup(
+            @Valid @RequestBody SignUpRequest request) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(SignUpResponse.from(service.signup(request)));
+                .body(SignUpResponse.from(service.signUp(request)));
     }
 
     @GetMapping(UserConstraint.SIGN_IN_URL)
@@ -40,9 +41,10 @@ public class SiteUserController {
     }
 
     @PostMapping(UserConstraint.SIGN_IN_URL)
-    public ResponseEntity<String> signIn(@Valid SignInRequest signinRequest,
-                                                 HttpServletRequest httpRequest) {
-        SiteUser user = service.signin(signinRequest);
+    public ResponseEntity<String> signIn(
+            @Valid @RequestBody SignInRequest signinRequest,
+            HttpServletRequest httpRequest) {
+        SiteUser user = service.signIn(signinRequest);
         HttpSession session = httpRequest.getSession();
         session.setAttribute(UserRole.ROLE_USER.getRole(), new SessionUser(user));
         return ResponseEntity.ok(UserConstraint.USER_SIGNIN_COMPLETE);

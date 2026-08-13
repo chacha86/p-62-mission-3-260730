@@ -1,6 +1,7 @@
 package com.mysite.sbb.domain.user.dto;
 
 import com.mysite.sbb.domain.user.entity.SiteUser;
+import com.mysite.sbb.domain.user.entity.UserRole;
 import com.mysite.sbb.global.security.password.annotation.PasswordMatch;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -30,6 +31,6 @@ public record SignUpRequest(
         String email
 ) {
     public SiteUser toEntity() {
-        return new SiteUser(username, password, email);
+        return new SiteUser(username, password, email, UserRole.ROLE_USER);
     }
 }

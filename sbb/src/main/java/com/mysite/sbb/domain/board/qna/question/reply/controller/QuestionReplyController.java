@@ -34,7 +34,7 @@ public class QuestionReplyController {
 
     @GetMapping(QuestionReplyConstraint.QUESTION_REPLY_PATH_VARIABLE)
     public ResponseEntity<GetQuestionReplyResponse> getReplyByPost(
-            @PathVariable Long replyId, @PathVariable String questionId) {
+            @PathVariable Long replyId) {
         return ResponseEntity.ok(
                 GetQuestionReplyResponse.from(
                         service.findById(replyId)));
@@ -77,7 +77,7 @@ public class QuestionReplyController {
     }
 
     @PreAuthorize("isAuthenticated()")
-    @PatchMapping(QuestionReplyConstraint.QUESTION_REPLY_PATH_VARIABLE)
+    @PatchMapping(QuestionReplyConstraint.QUESTION_REPLY_WITH_SHALLOW_DELETE_URL)
     public ResponseEntity<ShallowDeleteQuestionReplyResponse> shallowDeleteReply(
             @PathVariable Long replyId,
             @AuthenticationPrincipal CustomUserDetails user) {
@@ -88,7 +88,7 @@ public class QuestionReplyController {
     }
 
     @PreAuthorize("isAuthenticated()")
-    @DeleteMapping(QuestionReplyConstraint.QUESTION_REPLY_PATH_VARIABLE)
+    @DeleteMapping(QuestionReplyConstraint.QUESTION_REPLY_WITH_DEEP_DELETE_URL)
     public ResponseEntity<Void> deepDeleteReply(
             @PathVariable Long replyId,
             @AuthenticationPrincipal CustomUserDetails user) {

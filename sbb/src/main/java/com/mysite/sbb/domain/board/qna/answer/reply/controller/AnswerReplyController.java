@@ -67,7 +67,7 @@ public class AnswerReplyController {
         return ResponseEntity.ok(UpdateAnswerReplyResponse.from(reply));
     }
 
-    @PatchMapping(AnswerReplyConstraint.ANSWER_REPLY_POST_ID_PATH_VARIABLE)
+    @PatchMapping(AnswerReplyConstraint.ANSWER_REPLY_WITH_SHALLOW_DELETE_URL)
     public ResponseEntity<ShallowDeleteAnswerReplyResponse> shallowDeleteReply(
             @PathVariable Long replyId,
             @AuthenticationPrincipal CustomUserDetails user) {
@@ -76,7 +76,7 @@ public class AnswerReplyController {
         return ResponseEntity.ok(ShallowDeleteAnswerReplyResponse.from(reply));
     }
 
-    @DeleteMapping(AnswerReplyConstraint.ANSWER_REPLY_POST_ID_PATH_VARIABLE)
+    @DeleteMapping(AnswerReplyConstraint.ANSWER_REPLY_WITH_DEEP_DELETE_URL)
     public ResponseEntity<Void> deepDeleteReply(
             @PathVariable Long replyId,
             @AuthenticationPrincipal CustomUserDetails user) {

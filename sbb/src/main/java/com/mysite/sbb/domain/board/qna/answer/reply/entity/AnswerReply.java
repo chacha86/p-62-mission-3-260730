@@ -34,7 +34,7 @@ public class AnswerReply extends BaseEntity {
     @JoinColumn(name = "parent_id")
     private AnswerReply parent;
 
-    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AnswerReply> children = new ArrayList<>();
 
     private boolean isDeleted = false;

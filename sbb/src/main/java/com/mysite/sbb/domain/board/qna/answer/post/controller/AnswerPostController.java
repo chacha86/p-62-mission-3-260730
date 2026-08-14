@@ -1,7 +1,9 @@
 package com.mysite.sbb.domain.board.qna.answer.post.controller;
 
 import com.mysite.sbb.domain.board.qna.answer.post.constant.AnswerPostConstraint;
-import com.mysite.sbb.domain.board.qna.answer.post.dto.*;
+import com.mysite.sbb.domain.board.qna.answer.post.dto.request.CreateAnswerPostRequest;
+import com.mysite.sbb.domain.board.qna.answer.post.dto.request.UpdateAnswerPostRequest;
+import com.mysite.sbb.domain.board.qna.answer.post.dto.response.*;
 import com.mysite.sbb.domain.board.qna.answer.post.entity.AnswerPostVote;
 import com.mysite.sbb.domain.board.qna.answer.post.service.AnswerPostService;
 import com.mysite.sbb.global.dto.RequestUserInfo;

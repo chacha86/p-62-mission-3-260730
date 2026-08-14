@@ -1,23 +1,23 @@
-package com.mysite.sbb.domain.board.qna.answer.post.dto;
+package com.mysite.sbb.domain.board.qna.question.post.dto.response;
 
-import com.mysite.sbb.domain.board.qna.answer.post.entity.AnswerPost;
+import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPost;
 
 import java.time.LocalDateTime;
 
-public record GetAnswerPostResponse(
+public record GetQuestionPostResponse(
         Long id,
+        String title,
         String content,
         Long authorId,
-        Long questionId,
         LocalDateTime createdDate,
         LocalDateTime modifiedDate
 ) {
-    public static GetAnswerPostResponse from(AnswerPost post) {
-        return new GetAnswerPostResponse(
+    public static GetQuestionPostResponse from(QuestionPost post) {
+        return new GetQuestionPostResponse(
                 post.getId(),
+                post.getTitle(),
                 post.getContent(),
                 post.getAuthorId(),
-                post.getQuestionPost().getId(),
                 post.getCreatedDate(),
                 post.getModifiedDate()
         );

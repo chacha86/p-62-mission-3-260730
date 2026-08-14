@@ -1,4 +1,4 @@
-package com.mysite.sbb.domain.board.qna.answer.post.dto;
+package com.mysite.sbb.domain.board.qna.answer.post.dto.response;
 
 import com.mysite.sbb.domain.board.qna.answer.post.entity.AnswerPost;
 

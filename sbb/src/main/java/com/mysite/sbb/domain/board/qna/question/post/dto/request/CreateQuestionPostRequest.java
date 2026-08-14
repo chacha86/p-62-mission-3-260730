@@ -1,4 +1,4 @@
-package com.mysite.sbb.domain.board.qna.question.post.dto;
+package com.mysite.sbb.domain.board.qna.question.post.dto.request;
 
 import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPost;
 import jakarta.validation.constraints.NotBlank;

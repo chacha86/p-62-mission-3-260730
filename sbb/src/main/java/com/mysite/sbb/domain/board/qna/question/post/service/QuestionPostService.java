@@ -1,7 +1,7 @@
 package com.mysite.sbb.domain.board.qna.question.post.service;
 
-import com.mysite.sbb.domain.board.qna.question.post.dto.CreateQuestionPostRequest;
-import com.mysite.sbb.domain.board.qna.question.post.dto.UpdateQuestionPostRequest;
+import com.mysite.sbb.domain.board.qna.question.post.dto.request.CreateQuestionPostRequest;
+import com.mysite.sbb.domain.board.qna.question.post.dto.request.UpdateQuestionPostRequest;
 import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPost;
 import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPostVote;
 import com.mysite.sbb.domain.board.qna.question.post.repository.QuestionPostRepository;

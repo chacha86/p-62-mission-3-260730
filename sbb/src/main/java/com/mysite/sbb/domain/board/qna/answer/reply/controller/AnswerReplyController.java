@@ -10,6 +10,7 @@ import com.mysite.sbb.global.security.user.CustomUserDetails;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,6 +38,7 @@ public class AnswerReplyController {
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("isAuthenticated()")
     @PostMapping
     public ResponseEntity<CreateParentAnswerReplyResponse> createParentReplyByPost(
             @PathVariable Long postId,
@@ -47,6 +49,7 @@ public class AnswerReplyController {
         return ResponseEntity.ok(CreateParentAnswerReplyResponse.from(reply));
     }
 
+    @PreAuthorize("isAuthenticated()")
     @PostMapping(AnswerReplyConstraint.ANSWER_REPLY_POST_ID_PATH_VARIABLE)
     public ResponseEntity<CreateChildAnswerReplyResponse> createChildReplyByParent(
             @PathVariable Long replyId,
@@ -57,6 +60,7 @@ public class AnswerReplyController {
         return ResponseEntity.ok(CreateChildAnswerReplyResponse.from(reply));
     }
 
+    @PreAuthorize("isAuthenticated()")
     @PatchMapping(AnswerReplyConstraint.ANSWER_REPLY_POST_ID_PATH_VARIABLE)
     public ResponseEntity<UpdateAnswerReplyResponse> updateReply(
             @PathVariable Long replyId,
@@ -67,6 +71,7 @@ public class AnswerReplyController {
         return ResponseEntity.ok(UpdateAnswerReplyResponse.from(reply));
     }
 
+    @PreAuthorize("isAuthenticated()")
     @PatchMapping(AnswerReplyConstraint.ANSWER_REPLY_WITH_SHALLOW_DELETE_URL)
     public ResponseEntity<ShallowDeleteAnswerReplyResponse> shallowDeleteReply(
             @PathVariable Long replyId,
@@ -76,6 +81,7 @@ public class AnswerReplyController {
         return ResponseEntity.ok(ShallowDeleteAnswerReplyResponse.from(reply));
     }
 
+    @PreAuthorize("isAuthenticated()")
     @DeleteMapping(AnswerReplyConstraint.ANSWER_REPLY_WITH_DEEP_DELETE_URL)
     public ResponseEntity<Void> deepDeleteReply(
             @PathVariable Long replyId,

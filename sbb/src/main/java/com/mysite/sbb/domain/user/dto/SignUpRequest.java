@@ -1,7 +1,6 @@
 package com.mysite.sbb.domain.user.dto;
 
 import com.mysite.sbb.domain.user.entity.SiteUser;
-import com.mysite.sbb.domain.user.entity.UserRole;
 import com.mysite.sbb.global.security.password.annotation.PasswordMatch;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -10,7 +9,7 @@ import jakarta.validation.constraints.Size;
 import static com.mysite.sbb.domain.user.constant.UserConstraint.*;
 
 @PasswordMatch
-public record SignUpRequest(
+public record SignUpRequest (
         @NotBlank(message = USERNAME_BLANK_ERROR)
         @Size(min = USERNAME_MIN_LENGTH, max = USERNAME_MAX_LENGTH,
                 message = USERNAME_LENGTH_ERROR)
@@ -31,6 +30,6 @@ public record SignUpRequest(
         String email
 ) {
     public SiteUser toEntity() {
-        return new SiteUser(username, password, email, UserRole.ROLE_USER);
+        return SiteUser.of(username, password, email);
     }
 }

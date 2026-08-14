@@ -29,6 +29,7 @@ public class SiteUserController {
         return UserConstraint.FULL_SIGN_UP_URL;
     }
 
+    @PreAuthorize("isAnonymous()")
     @PostMapping(UserConstraint.SIGN_UP_URL)
     public ResponseEntity<SignUpResponse> signup(
             @Valid @RequestBody SignUpRequest request) {
@@ -42,6 +43,7 @@ public class SiteUserController {
         return UserConstraint.FULL_SIGN_IN_URL;
     }
 
+    @PreAuthorize("isAnonymous()")
     @PostMapping(UserConstraint.SIGN_IN_URL)
     public ResponseEntity<String> signIn (
             @Valid @RequestBody SignInRequest signinRequest,

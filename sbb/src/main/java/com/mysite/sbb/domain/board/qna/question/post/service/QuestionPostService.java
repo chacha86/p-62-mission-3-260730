@@ -3,42 +3,79 @@ package com.mysite.sbb.domain.board.qna.question.post.service;
 import com.mysite.sbb.domain.board.qna.question.post.dto.CreateQuestionPostRequest;
 import com.mysite.sbb.domain.board.qna.question.post.dto.UpdateQuestionPostRequest;
 import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPost;
+import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPostVote;
 import com.mysite.sbb.domain.board.qna.question.post.repository.QuestionPostRepository;
+import com.mysite.sbb.domain.board.qna.question.post.repository.QuestionPostVoteRepository;
+import com.mysite.sbb.domain.user.entity.SiteUser;
+import com.mysite.sbb.global.dto.RequestUserInfo;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 @Service
 @RequiredArgsConstructor
 public class QuestionPostService {
-    private final QuestionPostRepository repository;
+    private final QuestionPostRepository postRepository;
+    private final QuestionPostVoteRepository voteRepository;
 
     @Transactional
     public QuestionPost createPost(CreateQuestionPostRequest request) {
-        return repository.save(request.toEntity());
+        return postRepository.save(request.toEntity());
     }
 
     public QuestionPost findById(Long id) {
-        return repository.findById(id).orElseThrow(() ->
-                new NoSuchElementException("해당 게시글이 존재하지 않습니다."));
+        return postRepository.findById(id).orElseThrow(() ->
+                new EntityNotFoundException("해당 질문글이 존재하지 않습니다."));
     }
 
     public List<QuestionPost> findAll() {
-        return repository.findAllByOrderByCreatedDateDesc();
+        return postRepository.findAllByOrderByCreatedDateDesc();
     }
 
     @Transactional
-    public QuestionPost updatePost(Long id, UpdateQuestionPostRequest request) {
+    public QuestionPost updatePost(Long id,
+                                   UpdateQuestionPostRequest request,
+                                   RequestUserInfo user) {
         QuestionPost post = findById(id);
+        validatePostAuthorOrAdmin(post, user);
         post.update(request.title(), request.content());
-        return repository.save(post);
+        return postRepository.save(post);
     }
 
     @Transactional
-    public void deletePost(Long id) {
-        repository.deleteById(id);
+    public void deletePost(Long id, RequestUserInfo user) {
+        validatePostAuthorOrAdmin(findById(id), user);
+        postRepository.deleteById(id);
+    }
+
+    @Transactional
+    public QuestionPostVote addVote(Long postId, SiteUser author) {
+        if (voteRepository.existsByQuestionPostIdAndAuthorId(postId, author.getId())) {
+            throw new DuplicateKeyException("이미 추천한 글입니다.");
+        }
+        return voteRepository.save(new QuestionPostVote(findById(postId), author));
+    }
+
+    public long getVoteCount(Long postId) {
+        return voteRepository.countByQuestionPostId(postId);
+    }
+
+    @Transactional
+    public void deleteVote(Long postId, RequestUserInfo user) {
+        if (!voteRepository.existsByQuestionPostIdAndAuthorId(postId, user.id())) {
+            throw new EntityNotFoundException("해당 추천글이 존재하지 않습니다.");
+        }
+        voteRepository.deleteByQuestionPostIdAndAuthorId(postId, user.id());
+    }
+
+    private void validatePostAuthorOrAdmin(QuestionPost post, RequestUserInfo user) {
+        if (!post.getAuthorId().equals(user.id()) && !user.role().isAdmin()) {
+            throw new AccessDeniedException("수정 권한이 없습니다.");
+        }
     }
 }

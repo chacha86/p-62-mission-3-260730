@@ -10,4 +10,8 @@ public enum UserRole {
     ROLE_USER("ROLE_USER");
 
     final String role;
+
+    public boolean isAdmin() {
+        return this.equals(ROLE_ADMIN);
+    }
 }

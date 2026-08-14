@@ -12,8 +12,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.apache.tomcat.websocket.AuthenticationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -41,15 +43,16 @@ public class SiteUserController {
     }
 
     @PostMapping(UserConstraint.SIGN_IN_URL)
-    public ResponseEntity<String> signIn(
+    public ResponseEntity<String> signIn (
             @Valid @RequestBody SignInRequest signinRequest,
-            HttpServletRequest httpRequest) {
+            HttpServletRequest httpRequest) throws AuthenticationException {
         SiteUser user = service.signIn(signinRequest);
         HttpSession session = httpRequest.getSession();
         session.setAttribute(UserRole.ROLE_USER.getRole(), new SessionUser(user));
         return ResponseEntity.ok(UserConstraint.USER_SIGNIN_COMPLETE);
     }
 
+    @PreAuthorize("isAuthenticated()")
     @PostMapping(UserConstraint.SIGN_OUT_URL)
     public ResponseEntity<String> signOut(HttpServletRequest httpRequest) {
         HttpSession session = httpRequest.getSession(false);

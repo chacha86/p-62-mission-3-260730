@@ -7,6 +7,7 @@ public final class AnswerPostConstraint {
     public static final String QUESTION_POST_ID_PATH_VARIABLE = "/{questionId}";
     public static final String ANSWER_POST_URL = "/answers";
     public static final String ANSWER_POST_ID_PATH_VARIABLE = "/{answerId}";
+    public static final String ANSWER_POST_VOTE_URL = "/vote";
 
     public static final String ANSWER_POST_WITH_ID_PATH_VARIABLE =
             API_VERSION_URL + ANSWER_POST_URL + ANSWER_POST_ID_PATH_VARIABLE;
@@ -15,6 +16,9 @@ public final class AnswerPostConstraint {
             QuestionPostConstraint.QUESTION_POST_ROOT_URL +
                     QUESTION_POST_ID_PATH_VARIABLE +
                     ANSWER_POST_URL;
+
+    public static final String ANSWER_POST_VOTE_OF_ANSWER_POST_URL =
+            ANSWER_POST_WITH_ID_PATH_VARIABLE + ANSWER_POST_VOTE_URL;
 
     public static final int CONTENT_MIN_LENGTH = 5;
     public static final int CONTENT_MAX_LENGTH = 2000;

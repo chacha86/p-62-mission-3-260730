@@ -2,6 +2,7 @@ package com.mysite.sbb.domain.user.service;
 
 import com.mysite.sbb.domain.mail.service.MailService;
 import com.mysite.sbb.domain.user.dto.request.ResetPasswordRequest;
+import com.mysite.sbb.domain.user.dto.request.VerifyMailCodeRequest;
 import com.mysite.sbb.domain.user.entity.SiteUser;
 import com.mysite.sbb.domain.user.repository.SiteUserRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -18,6 +19,8 @@ import java.util.concurrent.ThreadLocalRandom;
 @Service
 @RequiredArgsConstructor
 public class PasswordResetService {
+
+    private final String RESET_TOKEN_PREFIX = "RESET_TOKEN: ";
 
     private final SiteUserRepository siteUserRepository;
     private final MailService mailService;
@@ -43,21 +46,23 @@ public class PasswordResetService {
                 verificationCode);
     }
 
-    public String verifyCode(String email, String inputCode) {
+    public String verifyCode(VerifyMailCodeRequest request) {
         final int TOKEN_DURATION = 10;
 
-        String savedCode = redisTemplate.opsForValue().get("AUTH: " + email);
+        String savedCode = redisTemplate.opsForValue().get("AUTH: " + request.email());
 
-        if (savedCode == null || !savedCode.equals(inputCode)) {
+        if (savedCode == null || !savedCode.equals(request.verifyCode())) {
             throw new IllegalArgumentException(
                     "인증번호가 일치하지 않거나 만료되었습니다.");
         }
 
-        redisTemplate.delete("AUTH: " + email);
+        redisTemplate.delete("AUTH: " + request.email());
 
         String resetToken = UUID.randomUUID().toString();
         redisTemplate.opsForValue().set(
-                "RESET: " + resetToken, email, Duration.ofMinutes(TOKEN_DURATION));
+                RESET_TOKEN_PREFIX + resetToken,
+                request.email(),
+                Duration.ofMinutes(TOKEN_DURATION));
 
         return resetToken;
     }
@@ -65,7 +70,7 @@ public class PasswordResetService {
     @Transactional
     public SiteUser resetPassword(ResetPasswordRequest request) {
         String email = redisTemplate.opsForValue().get(
-                "RESET_TOKEN: " + request.resetToken());
+                RESET_TOKEN_PREFIX + request.resetToken());
         if (email == null) {
             throw new IllegalArgumentException("유효하지 않거나 만료된 요청입니다.");
         }
@@ -75,7 +80,7 @@ public class PasswordResetService {
 
         user.updatePassword(passwordEncoder.encode(request.newPassword()));
 
-        redisTemplate.delete("RESET_TOKEN: " + request.resetToken());
+        redisTemplate.delete(RESET_TOKEN_PREFIX + request.resetToken());
 
         return siteUserRepository.save(user);
     }

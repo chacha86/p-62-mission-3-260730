@@ -56,9 +56,4 @@ public final class UserConstraint {
             "이미 사용중인 이메일입니다.";
     public static final String EMAIL_NOT_FOUND_ERROR =
             "존재하지 않는 이메일입니다.";
-
-    public static final String USER_SIGNIN_COMPLETE =
-            "로그인에 성공했습니다.";
-    public static final String USER_SIGNOUT_COMPLETE =
-            "로그아웃에 성공했습니다.";
 }

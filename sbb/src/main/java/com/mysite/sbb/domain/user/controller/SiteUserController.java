@@ -82,8 +82,8 @@ public class SiteUserController {
     @PreAuthorize("isAnonymous()")
     @GetMapping(UserConstraint.PASSWORD_RESET_URL)
     public ResponseEntity<SucceedResponse> sendVerificationCode(
-            @AuthenticationPrincipal CustomUserDetails user) {
-        passwordResetService.sendVerificationCode(user.getUsername());
+            @Valid @RequestBody SendVerificationCodeRequest request) {
+        passwordResetService.sendVerificationCode(request.email());
         return ResponseEntity.ok(
                 SucceedResponse.from("인증 코드가 전송되었습니다."));
     }
@@ -91,11 +91,8 @@ public class SiteUserController {
     @PreAuthorize("isAnonymous()")
     @PostMapping(UserConstraint.PASSWORD_RESET_URL)
     public ResponseEntity<VerifyMailCodeResponse> verifyCode(
-            @Valid @RequestBody VerifyMailCodeRequest request,
-            @AuthenticationPrincipal CustomUserDetails user) {
-        String resetToken =
-                passwordResetService.verifyCode(
-                        user.getUsername(), request.verifyCode());
+            @Valid @RequestBody VerifyMailCodeRequest request) {
+        String resetToken = passwordResetService.verifyCode(request);
         return ResponseEntity.ok(VerifyMailCodeResponse.from(resetToken));
     }
 

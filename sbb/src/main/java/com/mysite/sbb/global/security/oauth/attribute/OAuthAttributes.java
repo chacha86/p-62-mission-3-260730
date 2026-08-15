@@ -48,6 +48,8 @@ public class OAuthAttributes {
                 .email((String) attributes.get("email"))
                 .attributes(attributes)
                 .nameAttributeKey(userNameAttributeName)
+                .authProvider(AuthProvider.GOOGLE)
+                .providerId((String) attributes.get("sub"))
                 .build();
     }
 

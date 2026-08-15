@@ -2,6 +2,7 @@ package com.mysite.sbb.domain.user.dto.request;
 
 import com.mysite.sbb.domain.user.entity.AuthProvider;
 import com.mysite.sbb.domain.user.entity.SiteUser;
+import com.mysite.sbb.domain.user.entity.UserRole;
 import com.mysite.sbb.global.security.password.annotation.PasswordMatch;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -37,6 +38,7 @@ public record LocalSignUpRequest(
                 .username(username)
                 .password(password)
                 .email(email)
+                .role(UserRole.ROLE_USER)
                 .authProvider(AuthProvider.LOCAL)
                 .build();
     }

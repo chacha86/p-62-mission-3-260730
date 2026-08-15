@@ -11,7 +11,7 @@ public class PostCategoryInitData {
 
     @Bean
     CommandLineRunner initPostCategory(PostCategoryRepository repository) {
-        return args -> {
+        return _ -> {
             if (repository.count() == 0) {
                 repository.save(new PostCategory("공지사항"));
                 repository.save(new PostCategory("자유게시판"));

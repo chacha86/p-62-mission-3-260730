@@ -12,10 +12,10 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -33,8 +33,15 @@ public class QuestionPostService {
                 new EntityNotFoundException("해당 질문글이 존재하지 않습니다."));
     }
 
-    public List<QuestionPost> findAll() {
-        return postRepository.findAllByOrderByCreatedDateDesc();
+    public Page<QuestionPost> findAllWithPaging(Pageable pageable) {
+        return postRepository.findAll(pageable);
+    }
+
+    @Transactional
+    public QuestionPost increaseAndUpdateViewCount(Long id) {
+        QuestionPost post = findById(id);
+        post.increaseViewCount();
+        return postRepository.save(post);
     }
 
     @Transactional
@@ -43,7 +50,7 @@ public class QuestionPostService {
                                    RequestUserInfo user) {
         QuestionPost post = findById(id);
         validatePostAuthorOrAdmin(post, user);
-        post.update(request.title(), request.content());
+        post.update(request.title(), request.content(), request.category());
         return postRepository.save(post);
     }
 
@@ -78,4 +85,5 @@ public class QuestionPostService {
             throw new AccessDeniedException("수정 권한이 없습니다.");
         }
     }
+
 }

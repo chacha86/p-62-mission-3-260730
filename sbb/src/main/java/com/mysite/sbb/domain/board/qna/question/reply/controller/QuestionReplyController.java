@@ -9,13 +9,15 @@ import com.mysite.sbb.global.dto.RequestUserInfo;
 import com.mysite.sbb.global.security.user.CustomUserDetails;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -24,11 +26,11 @@ public class QuestionReplyController {
     private final QuestionReplyService service;
 
     @GetMapping
-    public ResponseEntity<List<GetQuestionReplyResponse>> getAllRepliesByPost(@PathVariable Long questionId) {
-        List<GetQuestionReplyResponse> responses =
-                service.findAll(questionId).stream()
-                        .map(GetQuestionReplyResponse::from)
-                        .toList();
+    public ResponseEntity<Page<QuestionReply>> getAllRepliesByPost(
+            @PathVariable Long questionId,
+            @PageableDefault(page = 0, size = 10, sort = "createdAt",
+                    direction = Sort.Direction.ASC) Pageable pageable) {
+        Page<QuestionReply> responses = service.findAll(questionId, pageable);
         return ResponseEntity.ok(responses);
     }
 
@@ -47,7 +49,7 @@ public class QuestionReplyController {
             @Valid @RequestBody QuestionReplyRequest request,
             @AuthenticationPrincipal CustomUserDetails user) {
         QuestionReply reply = service.createParentReplyByPost(
-                questionId, request, user.getUser());
+                questionId, request, user.getSiteUser());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(CreateParentQuestionReplyResponse.from(reply));
     }
@@ -59,7 +61,7 @@ public class QuestionReplyController {
             @Valid @RequestBody QuestionReplyRequest request,
             @AuthenticationPrincipal CustomUserDetails user) {
         QuestionReply reply = service.createChildReplyByParent(
-                replyId, request, user.getUser());
+                replyId, request, user.getSiteUser());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(CreateChildQuestionReplyResponse.from(reply));
     }

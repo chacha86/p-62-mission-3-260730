@@ -10,10 +10,10 @@ import com.mysite.sbb.global.dto.RequestUserInfo;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -21,8 +21,8 @@ public class QuestionReplyService {
     private final QuestionReplyRepository replyRepository;
     private final QuestionPostRepository postRepository;
 
-    public List<QuestionReply> findAll(Long questionId) {
-        return replyRepository.findAllByQuestionPostId(questionId);
+    public Page<QuestionReply> findAll(Long questionId, Pageable pageable) {
+        return replyRepository.findAllByQuestionPostId(questionId, pageable);
     }
 
     public QuestionReply findById(Long replyId) {

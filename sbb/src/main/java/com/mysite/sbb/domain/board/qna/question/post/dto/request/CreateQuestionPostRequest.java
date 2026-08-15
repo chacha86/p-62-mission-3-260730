@@ -1,5 +1,6 @@
 package com.mysite.sbb.domain.board.qna.question.post.dto.request;
 
+import com.mysite.sbb.domain.board.category.entity.PostCategory;
 import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPost;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -15,9 +16,16 @@ public record CreateQuestionPostRequest(
         @NotBlank(message = CONTENT_BLANK_ERROR)
         @Size(min = CONTENT_MIN_LENGTH, max = CONTENT_MAX_LENGTH,
                 message = CONTENT_LENGTH_ERROR)
-        String content
+        String content,
+
+        @NotBlank(message = CATEGORY_BLANK_ERROR)
+        PostCategory category
 ) {
         public QuestionPost toEntity() {
-            return new QuestionPost(title, content);
+            return QuestionPost.builder()
+                    .title(title)
+                    .content(content)
+                    .category(category)
+                    .build();
         }
 }

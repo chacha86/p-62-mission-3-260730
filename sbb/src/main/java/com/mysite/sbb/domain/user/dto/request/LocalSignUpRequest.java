@@ -1,15 +1,18 @@
-package com.mysite.sbb.domain.user.dto;
+package com.mysite.sbb.domain.user.dto.request;
 
+import com.mysite.sbb.domain.user.entity.AuthProvider;
 import com.mysite.sbb.domain.user.entity.SiteUser;
 import com.mysite.sbb.global.security.password.annotation.PasswordMatch;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.Builder;
 
 import static com.mysite.sbb.domain.user.constant.UserConstraint.*;
 
+@Builder
 @PasswordMatch
-public record SignUpRequest (
+public record LocalSignUpRequest(
         @NotBlank(message = USERNAME_BLANK_ERROR)
         @Size(min = USERNAME_MIN_LENGTH, max = USERNAME_MAX_LENGTH,
                 message = USERNAME_LENGTH_ERROR)
@@ -30,6 +33,11 @@ public record SignUpRequest (
         String email
 ) {
     public SiteUser toEntity() {
-        return SiteUser.of(username, password, email);
+        return SiteUser.builder()
+                .username(username)
+                .password(password)
+                .email(email)
+                .authProvider(AuthProvider.LOCAL)
+                .build();
     }
 }

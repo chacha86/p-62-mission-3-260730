@@ -4,19 +4,22 @@ import com.mysite.sbb.domain.board.qna.answer.post.constant.AnswerPostConstraint
 import com.mysite.sbb.domain.board.qna.answer.post.dto.request.CreateAnswerPostRequest;
 import com.mysite.sbb.domain.board.qna.answer.post.dto.request.UpdateAnswerPostRequest;
 import com.mysite.sbb.domain.board.qna.answer.post.dto.response.*;
+import com.mysite.sbb.domain.board.qna.answer.post.entity.AnswerPost;
 import com.mysite.sbb.domain.board.qna.answer.post.entity.AnswerPostVote;
 import com.mysite.sbb.domain.board.qna.answer.post.service.AnswerPostService;
 import com.mysite.sbb.global.dto.RequestUserInfo;
 import com.mysite.sbb.global.security.user.CustomUserDetails;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -24,13 +27,12 @@ public class AnswerPostController {
     private final AnswerPostService service;
 
     @GetMapping(AnswerPostConstraint.ANSWER_POST_OF_QUESTION_POST_URL)
-    public ResponseEntity<List<GetAnswerPostResponse>> getAllPosts(
-            @PathVariable Long questionId) {
-        List<GetAnswerPostResponse> responses =
-                service.findAll(questionId).stream()
-                        .map(GetAnswerPostResponse::from)
-                        .toList();
-        return ResponseEntity.ok(responses);
+    public ResponseEntity<Page<AnswerPost>> getAllPosts(
+            @PathVariable Long questionId,
+            @PageableDefault(page = 0, size = 10, sort = "createdDate",
+                    direction = Sort.Direction.DESC) Pageable pageable) {
+        return ResponseEntity.ok(
+                service.findAllWithPaging(questionId, pageable));
     }
 
     @GetMapping(AnswerPostConstraint.ANSWER_POST_WITH_ID_PATH_VARIABLE)
@@ -79,7 +81,7 @@ public class AnswerPostController {
     public ResponseEntity<VoteAnswerPostResponse> votePost(
             @PathVariable Long answerId,
             @AuthenticationPrincipal CustomUserDetails user) {
-        AnswerPostVote vote = service.addVote(answerId, user.getUser());
+        AnswerPostVote vote = service.addVote(answerId, user.getSiteUser());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(VoteAnswerPostResponse.from(vote));
     }

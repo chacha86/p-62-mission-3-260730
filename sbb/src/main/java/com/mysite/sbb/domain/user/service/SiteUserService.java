@@ -1,8 +1,9 @@
 package com.mysite.sbb.domain.user.service;
 
 import com.mysite.sbb.domain.user.constant.UserConstraint;
-import com.mysite.sbb.domain.user.dto.SignInRequest;
-import com.mysite.sbb.domain.user.dto.SignUpRequest;
+import com.mysite.sbb.domain.user.dto.request.LocalSignInRequest;
+import com.mysite.sbb.domain.user.dto.request.LocalSignUpRequest;
+import com.mysite.sbb.domain.user.dto.request.PasswordChangeRequest;
 import com.mysite.sbb.domain.user.entity.SiteUser;
 import com.mysite.sbb.domain.user.repository.SiteUserRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -21,7 +22,7 @@ public class SiteUserService {
     private final PasswordEncoder pwdEncoder;
 
     @Transactional
-    public SiteUser signUp(SignUpRequest request) {
+    public SiteUser localSignUp(LocalSignUpRequest request) {
         if (repository.existsByEmail(request.email())) {
             throw new DuplicateKeyException(
                     UserConstraint.EMAIL_DUPLICATE_ERROR);
@@ -29,7 +30,8 @@ public class SiteUserService {
         return repository.save(request.toEntity());
     }
 
-    public SiteUser signIn(SignInRequest request) throws AuthenticationException {
+    public SiteUser localSignIn(LocalSignInRequest request)
+            throws AuthenticationException {
         SiteUser user = findByEmail(request.email());
         if (pwdEncoder.matches(request.password(), user.getPassword())) {
             return user;
@@ -41,5 +43,16 @@ public class SiteUserService {
         return repository.findByEmail(email).orElseThrow(() ->
                 new EntityNotFoundException(
                         UserConstraint.EMAIL_NOT_FOUND_ERROR));
+    }
+
+    @Transactional
+    public SiteUser changePassword(PasswordChangeRequest request, SiteUser user)
+            throws AuthenticationException {
+        if (!pwdEncoder.matches(request.currentPassword(), user.getPassword())) {
+            throw new AuthenticationException(UserConstraint.PASSWORD_MATCH_ERROR);
+        }
+        return repository.save(
+                user.updatePassword(
+                        pwdEncoder.encode(request.newPassword())));
     }
 }

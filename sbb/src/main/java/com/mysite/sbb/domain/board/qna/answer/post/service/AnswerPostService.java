@@ -13,10 +13,10 @@ import com.mysite.sbb.global.dto.RequestUserInfo;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -40,9 +40,10 @@ public class AnswerPostService {
                         new EntityNotFoundException("해당 답변이 존재하지 않습니다."));
     }
 
-    public List<AnswerPost> findAll(Long questionId) {
+    public Page<AnswerPost> findAllWithPaging(
+            Long questionPostId, Pageable pageable) {
         return answerPostRepository
-                .findAllByQuestionPost_IdOrderByCreatedDate(questionId);
+                .findAllByQuestionPost_Id(questionPostId, pageable);
     }
 
     @Transactional

@@ -3,6 +3,7 @@ package com.mysite.sbb.domain.board.qna.question.post.controller;
 import com.mysite.sbb.domain.board.qna.question.post.constant.QuestionPostConstraint;
 import com.mysite.sbb.domain.board.qna.question.post.dto.request.CreateQuestionPostRequest;
 import com.mysite.sbb.domain.board.qna.question.post.dto.request.UpdateQuestionPostRequest;
+import com.mysite.sbb.domain.board.qna.question.post.dto.request.UpdateQuestionPostViewCountResponse;
 import com.mysite.sbb.domain.board.qna.question.post.dto.response.*;
 import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPost;
 import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPostVote;
@@ -11,13 +12,15 @@ import com.mysite.sbb.global.dto.RequestUserInfo;
 import com.mysite.sbb.global.security.user.CustomUserDetails;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -26,12 +29,23 @@ public class QuestionPostController {
     private final QuestionPostService service;
 
     @GetMapping
-    public ResponseEntity<List<GetQuestionPostResponse>> getAllPosts() {
-        List<GetQuestionPostResponse> responses =
-                service.findAll().stream()
-                        .map(GetQuestionPostResponse::from)
-                        .toList();
-        return ResponseEntity.ok(responses);
+    public ResponseEntity<Page<QuestionPost>> getAllPosts(
+            @PageableDefault(page = 0, size = 10, sort = "createdDate",
+                    direction = Sort.Direction.DESC) Pageable pageable) {
+        return ResponseEntity.ok(service.findAllWithPaging(pageable));
+    }
+
+    @GetMapping(QuestionPostConstraint.ID_PATH_VARIABLE_URL)
+    public ResponseEntity<GetQuestionPostResponse> getPost(@PathVariable Long id) {
+        QuestionPost post = service.findById(id);
+        return ResponseEntity.ok(GetQuestionPostResponse.from(post));
+    }
+
+    @PatchMapping(QuestionPostConstraint.QUESTION_POST_VIEW_WITH_POST_ID)
+    public ResponseEntity<UpdateQuestionPostViewCountResponse>
+    increaseAndUpdateViewCount(@PathVariable Long id) {
+        QuestionPost post = service.increaseAndUpdateViewCount(id);
+        return ResponseEntity.ok(UpdateQuestionPostViewCountResponse.from(post));
     }
 
     @PreAuthorize("isAuthenticated()")
@@ -41,12 +55,6 @@ public class QuestionPostController {
         QuestionPost post = service.createPost(request);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(CreateQuestionPostResponse.from(post));
-    }
-
-    @GetMapping(QuestionPostConstraint.ID_PATH_VARIABLE_URL)
-    public ResponseEntity<GetQuestionPostResponse> getPost(@PathVariable Long id) {
-        QuestionPost post = service.findById(id);
-        return ResponseEntity.ok(GetQuestionPostResponse.from(post));
     }
 
     @PreAuthorize("isAuthenticated()")
@@ -74,7 +82,7 @@ public class QuestionPostController {
     public ResponseEntity<VoteQuestionPostResponse> votePost(
             @PathVariable Long id,
             @AuthenticationPrincipal CustomUserDetails user) {
-        QuestionPostVote vote = service.addVote(id, user.getUser());
+        QuestionPostVote vote = service.addVote(id, user.getSiteUser());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(VoteQuestionPostResponse.from(vote));
     }

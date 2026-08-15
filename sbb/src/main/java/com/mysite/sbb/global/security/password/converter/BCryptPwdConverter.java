@@ -4,8 +4,6 @@ import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-import static com.mysite.sbb.domain.user.constant.UserConstraint.PASSWORD_BLANK_ERROR;
-
 @Converter
 public class BCryptPwdConverter implements AttributeConverter<String, String> {
 
@@ -13,8 +11,7 @@ public class BCryptPwdConverter implements AttributeConverter<String, String> {
 
     @Override
     public String convertToDatabaseColumn(String rawPwd) {
-        if (rawPwd == null)
-            throw new IllegalArgumentException(PASSWORD_BLANK_ERROR);
+        if (rawPwd == null) return null;
         return encoder.encode(rawPwd);
     }
 

@@ -1,5 +1,9 @@
 package com.mysite.sbb.domain.board.qna.question.post.dto.response;
 
+import lombok.AccessLevel;
+import lombok.Builder;
+
+@Builder(access = AccessLevel.PRIVATE)
 public record GetQuestionPostVoteCountResponse(
         Long questionPostId,
         Long authorId,
@@ -10,9 +14,10 @@ public record GetQuestionPostVoteCountResponse(
             Long authorId,
             Long voteCount
     ) {
-        return new GetQuestionPostVoteCountResponse(
-                questionPostId,
-                authorId,
-                voteCount);
+        return GetQuestionPostVoteCountResponse.builder()
+                .questionPostId(questionPostId)
+                .authorId(authorId)
+                .voteCount(voteCount)
+                .build();
     }
 }

@@ -10,6 +10,6 @@ public record LocalSignInRequest(
         String email,
 
         @NotBlank(message = UserConstraint.PASSWORD_BLANK_ERROR)
-        String password
+        String rawPassword
 ) {
 }

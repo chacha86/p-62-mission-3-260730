@@ -1,5 +1,6 @@
 package com.mysite.sbb.global.security.oauth.handler;
 
+import com.mysite.sbb.domain.user.constant.UserConstraint;
 import com.mysite.sbb.domain.user.dto.SessionUser;
 import com.mysite.sbb.domain.user.entity.UserRole;
 import com.mysite.sbb.global.security.user.CustomUserDetails;
@@ -34,6 +35,6 @@ public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
                 new SessionUser(Objects.requireNonNull(user).getSiteUser())
         );
 
-        getRedirectStrategy().sendRedirect(request, response, "/api/v1");
+        getRedirectStrategy().sendRedirect(request, response, UserConstraint.FRONTEND_REDIRECT_URL);
     }
 }

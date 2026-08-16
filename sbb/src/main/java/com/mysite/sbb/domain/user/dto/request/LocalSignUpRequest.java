@@ -22,7 +22,7 @@ public record LocalSignUpRequest(
         @NotBlank(message = PASSWORD_BLANK_ERROR)
         @Size(min = PASSWORD_MIN_LENGTH, max = PASSWORD_MAX_LENGTH,
                 message = PASSWORD_LENGTH_ERROR)
-        String password,
+        String rawPassword,
 
         @NotBlank(message = PASSWORD_BLANK_ERROR)
         @Size(min = PASSWORD_MIN_LENGTH, max = PASSWORD_MAX_LENGTH,
@@ -33,10 +33,10 @@ public record LocalSignUpRequest(
         @Email(message = EMAIL_FORMAT_ERROR)
         String email
 ) {
-    public SiteUser toEntity() {
+    public SiteUser toEntity(String encryptedPwd) {
         return SiteUser.builder()
                 .username(username)
-                .password(password)
+                .password(encryptedPwd)
                 .email(email)
                 .role(UserRole.ROLE_USER)
                 .authProvider(AuthProvider.LOCAL)

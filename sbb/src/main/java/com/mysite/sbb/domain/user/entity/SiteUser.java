@@ -22,7 +22,7 @@ public class SiteUser extends BaseEntity {
     @Column(name = "username", nullable = false)
     private String username;
 
-    @Column(name = "password")
+    @Column(name = "rawPassword")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Convert(converter = BCryptPwdConverter.class)
     private String password;

@@ -20,7 +20,7 @@ public final class Admin extends SiteUser {
             SiteUser admin = SiteUser.builder()
                             .email(request.email())
                             .username(request.username())
-                            .password(passwordEncoder.encode(request.password()))
+                            .password(passwordEncoder.encode(request.rawPassword()))
                             .role(UserRole.ROLE_ADMIN)
                             .authProvider(AuthProvider.LOCAL)
                             .build();

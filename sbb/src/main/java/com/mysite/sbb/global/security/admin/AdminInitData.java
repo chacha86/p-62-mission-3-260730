@@ -14,7 +14,7 @@ public class AdminInitData {
         return _ -> admin.createAdminIfNotExists(LocalSignUpRequest.builder()
                 .email(env.getProperty("ADMIN_EMAIL"))
                 .username(env.getProperty("ADMIN_NAME"))
-                .password(env.getProperty("ADMIN_PWD"))
+                .rawPassword(env.getProperty("ADMIN_PWD"))
                 .build());
     }
 }

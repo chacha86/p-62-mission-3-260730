@@ -8,7 +8,7 @@ public final class UserConstraint {
     public static final String SIGN_IN_URL = "/signin";
     public static final String SIGN_OUT_URL = "/signout";
     public static final String PROFILE_URL = "/profile";
-    public static final String PASSWORD_URL = "/password";
+    public static final String PASSWORD_URL = "/rawPassword";
     public static final String CHANGE_URL = "/change";
     public static final String RESET_URL = "/reset";
 
@@ -29,6 +29,8 @@ public final class UserConstraint {
 
     public static final String FULL_LOCAL_PROFILE_URL =
             USER_ROOT_URL + PROFILE_URL;
+
+    public static final String FRONTEND_REDIRECT_URL = "http://localhost:5173/";
 
     public static final int USERNAME_MIN_LENGTH = 2;
     public static final int USERNAME_MAX_LENGTH = 16;

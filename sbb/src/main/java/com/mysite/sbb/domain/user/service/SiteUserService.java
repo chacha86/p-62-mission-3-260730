@@ -27,13 +27,14 @@ public class SiteUserService {
             throw new DuplicateKeyException(
                     UserConstraint.EMAIL_DUPLICATE_ERROR);
         }
-        return repository.save(request.toEntity());
+        String encryptedPwd = pwdEncoder.encode(request.rawPassword());
+        return repository.save(request.toEntity(encryptedPwd));
     }
 
     public SiteUser localSignIn(LocalSignInRequest request)
             throws AuthenticationException {
         SiteUser user = findByEmail(request.email());
-        if (pwdEncoder.matches(request.password(), user.getPassword())) {
+        if (pwdEncoder.matches(request.rawPassword(), user.getPassword())) {
             return user;
         }
         throw new AuthenticationException(UserConstraint.PASSWORD_MATCH_ERROR);

@@ -11,7 +11,7 @@ public class PasswordMatchValidator implements ConstraintValidator<PasswordMatch
     @Override
     public boolean isValid(Object value, ConstraintValidatorContext context) {
         if (value instanceof LocalSignUpRequest request) {
-            String pwd = request.password();
+            String pwd = request.rawPassword();
             String confirmPwd = request.confirmPassword();
             return pwd.equals(confirmPwd);
         }

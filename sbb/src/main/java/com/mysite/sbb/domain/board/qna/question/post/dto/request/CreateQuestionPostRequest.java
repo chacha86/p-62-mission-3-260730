@@ -4,6 +4,7 @@ import com.mysite.sbb.domain.board.category.entity.PostCategory;
 import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPost;
 import com.mysite.sbb.domain.user.entity.SiteUser;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import static com.mysite.sbb.domain.board.qna.question.post.constant.QuestionPostConstraint.*;
@@ -19,7 +20,7 @@ public record CreateQuestionPostRequest(
                 message = CONTENT_LENGTH_ERROR)
         String content,
 
-        @NotBlank(message = CATEGORY_BLANK_ERROR)
+        @NotNull(message = CATEGORY_BLANK_ERROR)
         PostCategory category
 ) {
         public QuestionPost toEntity(SiteUser author) {

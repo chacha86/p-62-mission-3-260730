@@ -32,6 +32,14 @@ public class GlobalExceptionHandler {
                 ErrorResponse.of("404 BAD_REQUEST", errorMap.toString()));
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ResponseEntity<ErrorResponse> handleIllegalArgumentException(
+            IllegalArgumentException e) {
+        return ResponseEntity.badRequest().body(
+                ErrorResponse.of("400 BAD_REQUEST", e.getMessage()));
+    }
+
     @ExceptionHandler(AuthenticationException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public ResponseEntity<ErrorResponse> handleAuthenticationException(

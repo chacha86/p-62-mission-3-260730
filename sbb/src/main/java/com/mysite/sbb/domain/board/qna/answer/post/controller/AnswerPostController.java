@@ -27,19 +27,23 @@ public class AnswerPostController {
     private final AnswerPostService service;
 
     @GetMapping(AnswerPostConstraint.ANSWER_POST_OF_QUESTION_POST_URL)
-    public ResponseEntity<Page<AnswerPost>> getAllPosts(
+    public ResponseEntity<Page<GetAnswerPostResponse>> getAllPosts(
             @PathVariable Long questionId,
             @PageableDefault(page = 0, size = 10, sort = "createdDate",
                     direction = Sort.Direction.DESC) Pageable pageable) {
-        return ResponseEntity.ok(
-                service.findAllWithPaging(questionId, pageable));
+
+        Page<GetAnswerPostResponse> responses =
+                service.findAllWithPaging(questionId, pageable)
+                        .map(post -> GetAnswerPostResponse.from(
+                                post, service.getVoteCount(post.getId())));
+        return ResponseEntity.ok(responses);
     }
 
     @GetMapping(AnswerPostConstraint.ANSWER_POST_WITH_ID_PATH_VARIABLE)
     public ResponseEntity<GetAnswerPostResponse> getPost(@PathVariable Long answerId) {
-        return ResponseEntity.ok(
-                GetAnswerPostResponse.from(
-                        service.findById(answerId)));
+        AnswerPost post = service.findById(answerId);
+        Long voteCount = service.getVoteCount(answerId);
+        return ResponseEntity.ok(GetAnswerPostResponse.from(post, voteCount));
     }
 
     @PreAuthorize("isAuthenticated()")

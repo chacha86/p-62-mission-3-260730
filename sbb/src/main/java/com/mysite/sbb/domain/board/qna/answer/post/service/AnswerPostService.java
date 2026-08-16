@@ -14,6 +14,7 @@ import com.mysite.sbb.global.dto.RequestUserInfo;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
@@ -73,7 +74,7 @@ public class AnswerPostService {
     public AnswerPostVote addVote(Long postId, Long userId) {
         if (answerPostVoteRepository
                 .existsByAnswerPostIdAndAuthorId(postId, userId)) {
-            throw new AccessDeniedException("이미 추천한 답변입니다.");
+            throw new DuplicateKeyException("이미 추천한 답변입니다.");
         }
         SiteUser user = siteUserRepository.getReferenceById(userId);
         return answerPostVoteRepository.save(

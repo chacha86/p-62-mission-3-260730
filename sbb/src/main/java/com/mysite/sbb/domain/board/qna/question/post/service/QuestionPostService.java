@@ -31,11 +31,6 @@ public class QuestionPostService {
         return postRepository.save(request.toEntity(siteUser));
     }
 
-    @Transactional
-    public QuestionPost createPost(CreateQuestionPostRequest request, SiteUser siteUser) {
-        return postRepository.save(request.toEntity(siteUser));
-    }
-
     public QuestionPost findById(Long id) {
         return postRepository.findById(id).orElseThrow(() ->
                 new EntityNotFoundException("해당 질문글이 존재하지 않습니다."));
@@ -74,14 +69,6 @@ public class QuestionPostService {
             throw new DuplicateKeyException("이미 추천한 글입니다.");
         }
         SiteUser author = siteUserRepository.getReferenceById(userId);
-        return voteRepository.save(new QuestionPostVote(findById(postId), author));
-    }
-
-    @Transactional
-    public QuestionPostVote addVote(Long postId, SiteUser author) {
-        if (voteRepository.existsByQuestionPostIdAndAuthorId(postId, author.getId())) {
-            throw new DuplicateKeyException("이미 추천한 글입니다.");
-        }
         return voteRepository.save(new QuestionPostVote(findById(postId), author));
     }
 

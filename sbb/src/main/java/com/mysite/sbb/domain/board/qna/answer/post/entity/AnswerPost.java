@@ -8,6 +8,8 @@ import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 @Getter
@@ -22,10 +24,9 @@ public class AnswerPost extends BaseEntity {
     @JoinColumn(name = "author_id", nullable = false, updatable = false)
     private SiteUser author;
 
-    @ManyToOne(optional = false,
-            fetch = FetchType.LAZY,
-            cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "question_post_id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private QuestionPost questionPost;
 
     @Builder

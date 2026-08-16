@@ -29,16 +29,20 @@ public class QuestionPostController {
     private final QuestionPostService service;
 
     @GetMapping
-    public ResponseEntity<Page<QuestionPost>> getAllPosts(
+    public ResponseEntity<Page<GetQuestionPostResponse>> getAllPosts(
             @PageableDefault(page = 0, size = 10, sort = "createdDate",
                     direction = Sort.Direction.DESC) Pageable pageable) {
-        return ResponseEntity.ok(service.findAllWithPaging(pageable));
+        Page<GetQuestionPostResponse> responses = service.findAllWithPaging(pageable)
+                .map(post -> GetQuestionPostResponse.from(
+                        post, service.getVoteCount(post.getId())));
+        return ResponseEntity.ok(responses);
     }
 
     @GetMapping(QuestionPostConstraint.ID_PATH_VARIABLE_URL)
     public ResponseEntity<GetQuestionPostResponse> getPost(@PathVariable Long id) {
         QuestionPost post = service.findById(id);
-        return ResponseEntity.ok(GetQuestionPostResponse.from(post));
+        Long voteCount = service.getVoteCount(id);
+        return ResponseEntity.ok(GetQuestionPostResponse.from(post, voteCount));
     }
 
     @PatchMapping(QuestionPostConstraint.QUESTION_POST_VIEW_WITH_POST_ID)

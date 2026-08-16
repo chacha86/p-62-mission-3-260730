@@ -6,6 +6,8 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Getter
 @Entity
@@ -21,6 +23,7 @@ import lombok.NoArgsConstructor;
 public class QuestionPostVote extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "question_post_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private QuestionPost questionPost;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

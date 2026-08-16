@@ -3,8 +3,10 @@ package com.mysite.sbb.domain.user.entity;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.mysite.sbb.domain.user.constant.UserConstraint;
 import com.mysite.sbb.global.entity.BaseEntity;
-import com.mysite.sbb.global.security.password.converter.BCryptPwdConverter;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.Email;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -22,9 +24,8 @@ public class SiteUser extends BaseEntity {
     @Column(name = "username", nullable = false)
     private String username;
 
-    @Column(name = "rawPassword")
+    @Column(name = "password")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @Convert(converter = BCryptPwdConverter.class)
     private String password;
 
     @Enumerated(EnumType.STRING)

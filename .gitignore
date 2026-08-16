@@ -1,0 +1,11 @@
+/.idea/
+/sbb/.gitattributes
+/sbb/gradle/wrapper/gradle-wrapper.jar
+/sbb/gradle/wrapper/gradle-wrapper.properties
+/sbb/gradlew
+/sbb/gradlew.bat
+/sbb/settings.gradle.kts
+/sbb/gradle/wrapper/gradle-wrapper.jar
+/.junie/
+/frontend/dist/
+/frontend/node_modules/

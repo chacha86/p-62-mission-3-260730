@@ -53,7 +53,7 @@ public class QuestionPostController {
     public ResponseEntity<CreateQuestionPostResponse> createPost(
             @Valid @RequestBody CreateQuestionPostRequest request,
             @AuthenticationPrincipal CustomUserDetails user) {
-        QuestionPost post = service.createPost(request, user.getSiteUser());
+        QuestionPost post = service.createPost(request, user.getUserId());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(CreateQuestionPostResponse.from(post));
     }
@@ -83,7 +83,7 @@ public class QuestionPostController {
     public ResponseEntity<VoteQuestionPostResponse> votePost(
             @PathVariable Long id,
             @AuthenticationPrincipal CustomUserDetails user) {
-        QuestionPostVote vote = service.addVote(id, user.getSiteUser());
+        QuestionPostVote vote = service.addVote(id, user.getUserId());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(VoteQuestionPostResponse.from(vote));
     }

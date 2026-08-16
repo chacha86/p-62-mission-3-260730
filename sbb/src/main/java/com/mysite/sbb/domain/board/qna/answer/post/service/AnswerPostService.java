@@ -24,6 +24,7 @@ public class AnswerPostService {
     private final AnswerPostRepository answerPostRepository;
     private final AnswerPostVoteRepository answerPostVoteRepository;
     private final QuestionPostRepository questionPostRepository;
+    private final com.mysite.sbb.domain.user.repository.SiteUserRepository siteUserRepository;
 
     @Transactional
     public AnswerPost createPost(Long questionId, CreateAnswerPostRequest request) {
@@ -60,6 +61,17 @@ public class AnswerPostService {
         validatePostAuthorAndAdmin(findById(answerId), user);
         AnswerPost answer = findById(answerId);
         answerPostRepository.delete(answer);
+    }
+
+    @Transactional
+    public AnswerPostVote addVote(Long postId, Long userId) {
+        if (answerPostVoteRepository
+                .existsByAnswerPostIdAndAuthorId(postId, userId)) {
+            throw new AccessDeniedException("이미 추천한 답변입니다.");
+        }
+        SiteUser user = siteUserRepository.getReferenceById(userId);
+        return answerPostVoteRepository.save(
+                new AnswerPostVote(findById(postId), user));
     }
 
     @Transactional

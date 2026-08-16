@@ -32,7 +32,7 @@ public class OAuth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
         HttpSession session = request.getSession();
         session.setAttribute(
                 UserRole.ROLE_USER.getRole(),
-                new SessionUser(Objects.requireNonNull(user).getSiteUser())
+                new SessionUser(user.getUserId(), user.getUsername(), user.getName())
         );
 
         getRedirectStrategy().sendRedirect(request, response, UserConstraint.FRONTEND_REDIRECT_URL);

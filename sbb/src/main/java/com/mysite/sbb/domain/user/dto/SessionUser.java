@@ -16,4 +16,10 @@ public class SessionUser implements Serializable {
         this.email = user.getEmail();
         this.username = user.getUsername();
     }
+
+    public SessionUser(Long id, String email, String username) {
+        this.id = id;
+        this.email = email;
+        this.username = username;
+    }
 }

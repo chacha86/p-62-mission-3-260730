@@ -49,7 +49,7 @@ public class QuestionReplyController {
             @Valid @RequestBody QuestionReplyRequest request,
             @AuthenticationPrincipal CustomUserDetails user) {
         QuestionReply reply = service.createParentReplyByPost(
-                questionId, request, user.getSiteUser());
+                questionId, request, user.getUserId());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(CreateParentQuestionReplyResponse.from(reply));
     }
@@ -61,7 +61,7 @@ public class QuestionReplyController {
             @Valid @RequestBody QuestionReplyRequest request,
             @AuthenticationPrincipal CustomUserDetails user) {
         QuestionReply reply = service.createChildReplyByParent(
-                replyId, request, user.getSiteUser());
+                replyId, request, user.getUserId());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(CreateChildQuestionReplyResponse.from(reply));
     }

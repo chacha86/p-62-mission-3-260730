@@ -81,7 +81,7 @@ public class AnswerPostController {
     public ResponseEntity<VoteAnswerPostResponse> votePost(
             @PathVariable Long answerId,
             @AuthenticationPrincipal CustomUserDetails user) {
-        AnswerPostVote vote = service.addVote(answerId, user.getSiteUser());
+        AnswerPostVote vote = service.addVote(answerId, user.getUserId());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(VoteAnswerPostResponse.from(vote));
     }

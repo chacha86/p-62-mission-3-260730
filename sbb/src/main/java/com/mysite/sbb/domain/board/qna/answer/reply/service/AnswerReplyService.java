@@ -20,6 +20,7 @@ import java.util.List;
 public class AnswerReplyService {
     private final AnswerReplyRepository replyRepository;
     private final AnswerPostRepository postRepository;
+    private final com.mysite.sbb.domain.user.repository.SiteUserRepository siteUserRepository;
 
     public List<AnswerReply> findAll(Long postId) {
         return replyRepository.findAllByAnswerPostId(postId);
@@ -32,11 +33,37 @@ public class AnswerReplyService {
 
     @Transactional
     public AnswerReply createParentReplyByPost(
+            Long postId, AnswerReplyRequest request, Long userId) {
+        SiteUser user = siteUserRepository.getReferenceById(userId);
+        AnswerPost post = findPostById(postId);
+        AnswerReply reply = AnswerReply.builder()
+                .content(request.content())
+                .answerPost(post)
+                .author(user)
+                .build();
+        return replyRepository.save(reply);
+    }
+
+    @Transactional
+    public AnswerReply createParentReplyByPost(
             Long postId, AnswerReplyRequest request, SiteUser user) {
         AnswerPost post = findPostById(postId);
         AnswerReply reply = AnswerReply.builder()
                 .content(request.content())
                 .answerPost(post)
+                .author(user)
+                .build();
+        return replyRepository.save(reply);
+    }
+
+    @Transactional
+    public AnswerReply createChildReplyByParent(
+            Long replyId, AnswerReplyRequest request, Long userId) {
+        SiteUser user = siteUserRepository.getReferenceById(userId);
+        AnswerReply parent = findById(replyId);
+        AnswerReply reply = AnswerReply.builder()
+                .content(request.content())
+                .parent(parent)
                 .author(user)
                 .build();
         return replyRepository.save(reply);

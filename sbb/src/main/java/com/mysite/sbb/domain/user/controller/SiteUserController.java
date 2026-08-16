@@ -52,8 +52,7 @@ public class SiteUserController {
     @GetMapping(UserConstraint.USER_AUTH_URL)
     public ResponseEntity<UserProfileResponse> getCurrentUser(
             @AuthenticationPrincipal CustomUserDetails user) {
-        SiteUser siteUser = user.getSiteUser();
-        UserProfileResponse response = UserProfileResponse.from(siteUser);
+        UserProfileResponse response = UserProfileResponse.from(user);
         return ResponseEntity.ok(response);
     }
 
@@ -102,7 +101,7 @@ public class SiteUserController {
             @Valid @RequestBody PasswordChangeRequest request,
             @AuthenticationPrincipal CustomUserDetails user)
             throws AuthenticationException {
-        SiteUser updatedUser = siteUserService.changePassword(request, user.getSiteUser());
+        SiteUser updatedUser = siteUserService.changePassword(request, user.getUserId());
         return ResponseEntity.ok(PasswordChangeResponse.from(updatedUser));
     }
 

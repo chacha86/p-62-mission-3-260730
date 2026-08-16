@@ -45,7 +45,7 @@ public class AnswerReplyController {
             @Valid @RequestBody AnswerReplyRequest request,
             @AuthenticationPrincipal CustomUserDetails user) {
         AnswerReply reply = service.createParentReplyByPost(
-                postId, request, user.getSiteUser());
+                postId, request, user.getUserId());
         return ResponseEntity.ok(CreateParentAnswerReplyResponse.from(reply));
     }
 
@@ -56,7 +56,7 @@ public class AnswerReplyController {
             @Valid @RequestBody AnswerReplyRequest request,
             @AuthenticationPrincipal CustomUserDetails user) {
         AnswerReply reply = service.createChildReplyByParent(
-                replyId, request, user.getSiteUser());
+                replyId, request, user.getUserId());
         return ResponseEntity.ok(CreateChildAnswerReplyResponse.from(reply));
     }
 

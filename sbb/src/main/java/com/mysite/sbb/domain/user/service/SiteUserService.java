@@ -47,8 +47,10 @@ public class SiteUserService {
     }
 
     @Transactional
-    public SiteUser changePassword(PasswordChangeRequest request, SiteUser user)
+    public SiteUser changePassword(PasswordChangeRequest request, Long userId)
             throws AuthenticationException {
+        SiteUser user = repository.findById(userId).orElseThrow(() ->
+                new EntityNotFoundException(UserConstraint.EMAIL_NOT_FOUND_ERROR));
         if (!pwdEncoder.matches(request.currentPassword(), user.getPassword())) {
             throw new AuthenticationException(UserConstraint.PASSWORD_MATCH_ERROR);
         }

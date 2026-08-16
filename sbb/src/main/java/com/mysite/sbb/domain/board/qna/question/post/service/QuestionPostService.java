@@ -7,6 +7,7 @@ import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPostVote;
 import com.mysite.sbb.domain.board.qna.question.post.repository.QuestionPostRepository;
 import com.mysite.sbb.domain.board.qna.question.post.repository.QuestionPostVoteRepository;
 import com.mysite.sbb.domain.user.entity.SiteUser;
+import com.mysite.sbb.domain.user.repository.SiteUserRepository;
 import com.mysite.sbb.global.dto.RequestUserInfo;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
@@ -22,6 +23,13 @@ import org.springframework.stereotype.Service;
 public class QuestionPostService {
     private final QuestionPostRepository postRepository;
     private final QuestionPostVoteRepository voteRepository;
+    private final SiteUserRepository siteUserRepository;
+
+    @Transactional
+    public QuestionPost createPost(CreateQuestionPostRequest request, Long userId) {
+        SiteUser siteUser = siteUserRepository.getReferenceById(userId);
+        return postRepository.save(request.toEntity(siteUser));
+    }
 
     @Transactional
     public QuestionPost createPost(CreateQuestionPostRequest request, SiteUser siteUser) {
@@ -58,6 +66,15 @@ public class QuestionPostService {
     public void deletePost(Long id, RequestUserInfo user) {
         validatePostAuthorOrAdmin(findById(id), user);
         postRepository.deleteById(id);
+    }
+
+    @Transactional
+    public QuestionPostVote addVote(Long postId, Long userId) {
+        if (voteRepository.existsByQuestionPostIdAndAuthorId(postId, userId)) {
+            throw new DuplicateKeyException("이미 추천한 글입니다.");
+        }
+        SiteUser author = siteUserRepository.getReferenceById(userId);
+        return voteRepository.save(new QuestionPostVote(findById(postId), author));
     }
 
     @Transactional

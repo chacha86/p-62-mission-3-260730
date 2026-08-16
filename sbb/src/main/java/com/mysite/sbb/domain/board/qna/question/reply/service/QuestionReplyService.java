@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 public class QuestionReplyService {
     private final QuestionReplyRepository replyRepository;
     private final QuestionPostRepository postRepository;
+    private final com.mysite.sbb.domain.user.repository.SiteUserRepository siteUserRepository;
 
     public Page<QuestionReply> findAll(Long questionId, Pageable pageable) {
         return replyRepository.findAllByQuestionPostId(questionId, pageable);
@@ -32,11 +33,37 @@ public class QuestionReplyService {
 
     @Transactional
     public QuestionReply createParentReplyByPost(
+            Long questionId, QuestionReplyRequest request, Long userId) {
+        SiteUser user = siteUserRepository.getReferenceById(userId);
+        QuestionReply reply = QuestionReply.builder()
+                .content(request.content())
+                .questionPost(findPostByQuestionPostId(questionId))
+                .author(user)
+                .build();
+        return replyRepository.save(reply);
+    }
+
+    @Transactional
+    public QuestionReply createParentReplyByPost(
             Long questionId, QuestionReplyRequest request, SiteUser user) {
         QuestionReply reply = QuestionReply.builder()
                 .content(request.content())
                 .questionPost(findPostByQuestionPostId(questionId))
                 .author(user)
+                .build();
+        return replyRepository.save(reply);
+    }
+
+    @Transactional
+    public QuestionReply createChildReplyByParent(
+            Long replyId, QuestionReplyRequest request, Long userId) {
+        SiteUser user = siteUserRepository.getReferenceById(userId);
+        QuestionReply parentReply = findById(replyId);
+        QuestionReply reply = QuestionReply.builder()
+                .content(request.content())
+                .questionPost(parentReply.getQuestionPost())
+                .author(user)
+                .parent(parentReply)
                 .build();
         return replyRepository.save(reply);
     }

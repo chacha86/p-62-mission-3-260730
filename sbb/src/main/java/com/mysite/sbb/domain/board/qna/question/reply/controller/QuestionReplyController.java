@@ -26,12 +26,13 @@ public class QuestionReplyController {
     private final QuestionReplyService service;
 
     @GetMapping
-    public ResponseEntity<Page<QuestionReply>> getAllRepliesByPost(
+    public ResponseEntity<Page<GetQuestionReplyResponse>> getAllRepliesByPost(
             @PathVariable Long questionId,
-            @PageableDefault(page = 0, size = 10, sort = "createdAt",
+            @PageableDefault(page = 0, size = 10, sort = "createdDate",
                     direction = Sort.Direction.ASC) Pageable pageable) {
-        Page<QuestionReply> responses = service.findAll(questionId, pageable);
-        return ResponseEntity.ok(responses);
+        return ResponseEntity.ok(
+                service.findAll(questionId, pageable)
+                        .map(GetQuestionReplyResponse::from));
     }
 
     @GetMapping(QuestionReplyConstraint.QUESTION_REPLY_PATH_VARIABLE)

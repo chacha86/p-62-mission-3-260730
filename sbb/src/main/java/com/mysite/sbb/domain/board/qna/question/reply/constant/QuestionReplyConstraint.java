@@ -13,7 +13,7 @@ public final class QuestionReplyConstraint {
     public static final String DEEP_DELETE_URL = "/deep-delete";
 
     public static final String QUESTION_REPLY_WITH_POST_URL =
-            QUESTION_POST_URL + QUESTION_POST_ID_PATH_VARIABLE + QUESTION_REPLY_URL;
+            API_VERSION_URL + QUESTION_POST_URL + QUESTION_POST_ID_PATH_VARIABLE + QUESTION_REPLY_URL;
 
     public static final String QUESTION_REPLY_WITH_SHALLOW_DELETE_URL =
             QUESTION_REPLY_PATH_VARIABLE + SHALLOW_DELETE_URL;

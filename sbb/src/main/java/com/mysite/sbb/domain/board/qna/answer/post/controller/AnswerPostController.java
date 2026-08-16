@@ -46,11 +46,12 @@ public class AnswerPostController {
     @PostMapping(AnswerPostConstraint.ANSWER_POST_OF_QUESTION_POST_URL)
     public ResponseEntity<CreateAnswerPostResponse> createPost(
             @PathVariable Long questionId,
-            @Valid @RequestBody CreateAnswerPostRequest request) {
+            @Valid @RequestBody CreateAnswerPostRequest request,
+            @AuthenticationPrincipal CustomUserDetails user) {
 
         CreateAnswerPostResponse response =
                 CreateAnswerPostResponse.from(
-                        service.createPost(questionId, request));
+                        service.createPost(questionId, request, user.getUserId()));
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);

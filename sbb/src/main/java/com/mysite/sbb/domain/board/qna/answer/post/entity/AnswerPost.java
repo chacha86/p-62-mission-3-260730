@@ -5,6 +5,7 @@ import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPost;
 import com.mysite.sbb.domain.user.entity.SiteUser;
 import com.mysite.sbb.global.entity.BaseEntity;
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -27,9 +28,11 @@ public class AnswerPost extends BaseEntity {
     @JoinColumn(name = "question_post_id")
     private QuestionPost questionPost;
 
-    public AnswerPost(String content, QuestionPost question) {
+    @Builder
+    public AnswerPost(String content, QuestionPost question, SiteUser author) {
         this.content = content;
         this.questionPost = question;
+        this.author = author;
     }
 
     public void update(String content) {

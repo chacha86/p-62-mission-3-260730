@@ -9,6 +9,7 @@ import com.mysite.sbb.domain.board.qna.answer.post.repository.AnswerPostVoteRepo
 import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPost;
 import com.mysite.sbb.domain.board.qna.question.post.repository.QuestionPostRepository;
 import com.mysite.sbb.domain.user.entity.SiteUser;
+import com.mysite.sbb.domain.user.repository.SiteUserRepository;
 import com.mysite.sbb.global.dto.RequestUserInfo;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
@@ -24,15 +25,20 @@ public class AnswerPostService {
     private final AnswerPostRepository answerPostRepository;
     private final AnswerPostVoteRepository answerPostVoteRepository;
     private final QuestionPostRepository questionPostRepository;
-    private final com.mysite.sbb.domain.user.repository.SiteUserRepository siteUserRepository;
+    private final SiteUserRepository siteUserRepository;
 
     @Transactional
-    public AnswerPost createPost(Long questionId, CreateAnswerPostRequest request) {
+    public AnswerPost createPost(Long questionId, CreateAnswerPostRequest request, Long userId) {
+
         QuestionPost question = questionPostRepository.findById(questionId)
                 .orElseThrow(() ->
                         new EntityNotFoundException("해당 질문이 존재하지 않습니다."));
 
-        return answerPostRepository.save(request.toEntity(question));
+        SiteUser author = siteUserRepository.findById(userId)
+                .orElseThrow(() ->
+                        new EntityNotFoundException("해당 사용자가 존재하지 않습니다."));
+
+        return answerPostRepository.save(request.toEntity(question, author));
     }
 
     public AnswerPost findById(Long answerId) {
@@ -70,16 +76,6 @@ public class AnswerPostService {
             throw new AccessDeniedException("이미 추천한 답변입니다.");
         }
         SiteUser user = siteUserRepository.getReferenceById(userId);
-        return answerPostVoteRepository.save(
-                new AnswerPostVote(findById(postId), user));
-    }
-
-    @Transactional
-    public AnswerPostVote addVote(Long postId, SiteUser user) {
-        if (answerPostVoteRepository
-                .existsByAnswerPostIdAndAuthorId(postId, user.getId())) {
-            throw new AccessDeniedException("이미 추천한 답변입니다.");
-        }
         return answerPostVoteRepository.save(
                 new AnswerPostVote(findById(postId), user));
     }

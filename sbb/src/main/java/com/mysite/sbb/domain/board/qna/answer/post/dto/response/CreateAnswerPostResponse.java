@@ -15,7 +15,7 @@ public record CreateAnswerPostResponse(
         return new CreateAnswerPostResponse(
                 post.getId(),
                 post.getContent(),
-                post.getAuthorId(),
+                post.getAuthor().getId(),
                 post.getCreatedDate(),
                 post.getModifiedDate()
         );

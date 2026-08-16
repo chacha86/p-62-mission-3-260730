@@ -18,7 +18,7 @@ public record UpdateQuestionPostViewCountResponse(
         return UpdateQuestionPostViewCountResponse.builder()
                 .id(post.getId())
                 .title(post.getTitle())
-                .authorId(post.getAuthorId())
+                .authorId(post.getAuthor().getId())
                 .viewCount(post.getViewCount())
                 .modifiedDate(post.getModifiedDate())
                 .build();

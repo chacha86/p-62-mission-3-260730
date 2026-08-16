@@ -51,8 +51,9 @@ public class QuestionPostController {
     @PreAuthorize("isAuthenticated()")
     @PostMapping
     public ResponseEntity<CreateQuestionPostResponse> createPost(
-            @Valid @RequestBody CreateQuestionPostRequest request) {
-        QuestionPost post = service.createPost(request);
+            @Valid @RequestBody CreateQuestionPostRequest request,
+            @AuthenticationPrincipal CustomUserDetails user) {
+        QuestionPost post = service.createPost(request, user.getSiteUser());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(CreateQuestionPostResponse.from(post));
     }
@@ -91,7 +92,7 @@ public class QuestionPostController {
     public ResponseEntity<GetQuestionPostVoteCountResponse> getVoteCount(
             @PathVariable Long id) {
         Long voteCount = service.getVoteCount(id);
-        Long authorId = service.findById(id).getAuthorId();
+        Long authorId = service.findById(id).getAuthor().getId();
         return ResponseEntity.ok(
                 GetQuestionPostVoteCountResponse.of(id, authorId, voteCount));
     }

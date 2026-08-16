@@ -16,7 +16,7 @@ public record GetAnswerPostResponse(
         return new GetAnswerPostResponse(
                 post.getId(),
                 post.getContent(),
-                post.getAuthorId(),
+                post.getAuthor().getId(),
                 post.getQuestionPost().getId(),
                 post.getCreatedDate(),
                 post.getModifiedDate()

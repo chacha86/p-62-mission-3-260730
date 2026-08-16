@@ -2,10 +2,7 @@ package com.mysite.sbb.domain.user.controller;
 
 import com.mysite.sbb.domain.user.constant.UserConstraint;
 import com.mysite.sbb.domain.user.dto.request.*;
-import com.mysite.sbb.domain.user.dto.response.PasswordChangeResponse;
-import com.mysite.sbb.domain.user.dto.response.ResetPasswordResponse;
-import com.mysite.sbb.domain.user.dto.response.SignUpResponse;
-import com.mysite.sbb.domain.user.dto.response.VerifyMailCodeResponse;
+import com.mysite.sbb.domain.user.dto.response.*;
 import com.mysite.sbb.domain.user.entity.SiteUser;
 import com.mysite.sbb.domain.user.service.PasswordResetService;
 import com.mysite.sbb.domain.user.service.SiteUserService;
@@ -23,6 +20,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -42,6 +40,22 @@ public class SiteUserController {
         return UserConstraint.FULL_LOCAL_SIGN_IN_URL;
     }
 
+    @GetMapping(UserConstraint.PROFILE_URL)
+    public String profileForm(Model model,
+                              @AuthenticationPrincipal CustomUserDetails user) {
+        model.addAttribute("username", user.getName());
+        model.addAttribute("email", user.getUsername());
+        return UserConstraint.FULL_LOCAL_PROFILE_URL;
+    }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping(UserConstraint.USER_AUTH_URL)
+    public ResponseEntity<UserProfileResponse> getCurrentUser(
+            @AuthenticationPrincipal CustomUserDetails user) {
+        SiteUser siteUser = user.getSiteUser();
+        UserProfileResponse response = UserProfileResponse.from(siteUser);
+        return ResponseEntity.ok(response);
+    }
 
     @PreAuthorize("isAnonymous()")
     @PostMapping(UserConstraint.SIGN_UP_URL)

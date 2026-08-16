@@ -15,7 +15,7 @@ public record UpdateAnswerPostResponse(
         return new UpdateAnswerPostResponse(
                 answerPost.getId(),
                 answerPost.getContent(),
-                answerPost.getAuthorId(),
+                answerPost.getAuthor().getId(),
                 answerPost.getQuestionPost().getId(),
                 answerPost.getModifiedDate()
         );

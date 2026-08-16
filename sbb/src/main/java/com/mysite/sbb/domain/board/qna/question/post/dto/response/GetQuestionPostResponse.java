@@ -23,7 +23,7 @@ public record GetQuestionPostResponse(
                 .title(post.getTitle())
                 .content(post.getContent())
                 .viewCount(post.getViewCount())
-                .authorId(post.getAuthorId())
+                .authorId(post.getAuthor().getId())
                 .categoryId(post.getCategory().getId())
                 .createdDate(post.getCreatedDate())
                 .modifiedDate(post.getModifiedDate())

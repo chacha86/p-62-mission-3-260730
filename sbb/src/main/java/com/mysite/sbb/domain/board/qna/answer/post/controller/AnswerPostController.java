@@ -90,7 +90,7 @@ public class AnswerPostController {
     public ResponseEntity<GetAnswerPostVoteCountResponse> getVoteCount(
             @PathVariable Long answerId) {
         Long voteCount = service.getVoteCount(answerId);
-        Long authorId = service.findById(answerId).getAuthorId();
+        Long authorId = service.findById(answerId).getAuthor().getId();
         return ResponseEntity.ok(
                 GetAnswerPostVoteCountResponse.of(answerId, authorId, voteCount));
     }

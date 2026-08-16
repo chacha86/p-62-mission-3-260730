@@ -1,11 +1,11 @@
 spring:
   datasource:
     driver-class-name: org.h2.Driver
-    url: jdbc:h2:~/h2db/sbb
+    url: jdbc:h2:~/h2db/sbb;AUTO_SERVER=TRUE
     username: "${ADMIN_NAME}"
     password: "${ADMIN_PWD}"
 
   jpa:
     hibernate:
-      ddl-auto: create
+      ddl-auto: update
 

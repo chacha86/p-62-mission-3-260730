@@ -21,7 +21,7 @@ public record CreateQuestionPostResponse(
                 .id(post.getId())
                 .title(post.getTitle())
                 .content(post.getContent())
-                .authorId(post.getAuthorId())
+                .authorId(post.getAuthor().getId())
                 .categoryId(post.getCategory().getId())
                 .createdDate(post.getCreatedDate())
                 .modifiedDate(post.getModifiedDate())

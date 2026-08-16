@@ -24,8 +24,8 @@ public class QuestionPostService {
     private final QuestionPostVoteRepository voteRepository;
 
     @Transactional
-    public QuestionPost createPost(CreateQuestionPostRequest request) {
-        return postRepository.save(request.toEntity());
+    public QuestionPost createPost(CreateQuestionPostRequest request, SiteUser siteUser) {
+        return postRepository.save(request.toEntity(siteUser));
     }
 
     public QuestionPost findById(Long id) {
@@ -81,7 +81,7 @@ public class QuestionPostService {
     }
 
     private void validatePostAuthorOrAdmin(QuestionPost post, RequestUserInfo user) {
-        if (!post.getAuthorId().equals(user.id()) && !user.role().isAdmin()) {
+        if (!post.getAuthor().getId().equals(user.id()) && !user.role().isAdmin()) {
             throw new AccessDeniedException("수정 권한이 없습니다.");
         }
     }

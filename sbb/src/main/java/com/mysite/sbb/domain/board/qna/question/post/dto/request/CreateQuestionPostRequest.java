@@ -2,6 +2,7 @@ package com.mysite.sbb.domain.board.qna.question.post.dto.request;
 
 import com.mysite.sbb.domain.board.category.entity.PostCategory;
 import com.mysite.sbb.domain.board.qna.question.post.entity.QuestionPost;
+import com.mysite.sbb.domain.user.entity.SiteUser;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -21,10 +22,11 @@ public record CreateQuestionPostRequest(
         @NotBlank(message = CATEGORY_BLANK_ERROR)
         PostCategory category
 ) {
-        public QuestionPost toEntity() {
+        public QuestionPost toEntity(SiteUser author) {
             return QuestionPost.builder()
                     .title(title)
                     .content(content)
+                    .author(author)
                     .category(category)
                     .build();
         }

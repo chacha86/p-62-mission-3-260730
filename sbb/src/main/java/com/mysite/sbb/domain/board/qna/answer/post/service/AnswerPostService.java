@@ -86,7 +86,7 @@ public class AnswerPostService {
     }
 
     private void validatePostAuthorAndAdmin(AnswerPost answer, RequestUserInfo user) {
-        if (!answer.getAuthorId().equals(user.id()) && !user.role().isAdmin()) {
+        if (!answer.getAuthor().getId().equals(user.id()) && !user.role().isAdmin()) {
             throw new AccessDeniedException("해당 답변의 작성자가 아닙니다.");
         }
     }

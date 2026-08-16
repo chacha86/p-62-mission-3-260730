@@ -3,9 +3,11 @@ package com.mysite.sbb.domain.user.constant;
 public final class UserConstraint {
     public static final String API_VERSION_URL = "/api/v1";
     public static final String USER_URL = "/user";
+    public static final String USER_AUTH_URL = "/me";
     public static final String SIGN_UP_URL = "/signup";
     public static final String SIGN_IN_URL = "/signin";
     public static final String SIGN_OUT_URL = "/signout";
+    public static final String PROFILE_URL = "/profile";
     public static final String PASSWORD_URL = "/password";
     public static final String CHANGE_URL = "/change";
     public static final String RESET_URL = "/reset";
@@ -24,6 +26,9 @@ public final class UserConstraint {
             PASSWORD_URL + CHANGE_URL;
     public static final String PASSWORD_RESET_URL =
             PASSWORD_URL + RESET_URL;
+
+    public static final String FULL_LOCAL_PROFILE_URL =
+            USER_ROOT_URL + PROFILE_URL;
 
     public static final int USERNAME_MIN_LENGTH = 2;
     public static final int USERNAME_MAX_LENGTH = 16;
@@ -52,4 +57,6 @@ public final class UserConstraint {
             "이미 사용중인 이메일입니다.";
     public static final String EMAIL_NOT_FOUND_ERROR =
             "존재하지 않는 이메일입니다.";
+
+
 }

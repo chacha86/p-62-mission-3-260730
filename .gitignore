@@ -7,3 +7,5 @@
 /sbb/settings.gradle.kts
 /sbb/gradle/wrapper/gradle-wrapper.jar
 /.junie/
+/frontend/dist/
+/frontend/node_modules/

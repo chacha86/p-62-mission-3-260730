@@ -3,7 +3,6 @@ package com.mysite.sbb.domain.user.constant;
 public final class UserConstraint {
     public static final String API_VERSION_URL = "/api/v1";
     public static final String USER_URL = "/user";
-    public static final String OAUTH2_URL = "/oauth2";
     public static final String SIGN_UP_URL = "/signup";
     public static final String SIGN_IN_URL = "/signin";
     public static final String SIGN_OUT_URL = "/signout";
@@ -20,9 +19,6 @@ public final class UserConstraint {
             USER_ROOT_URL + SIGN_IN_URL;
     public static final String FULL_LOCAL_SIGN_OUT_URL =
             USER_ROOT_URL + SIGN_OUT_URL;
-
-    public static final String FULL_OAUTH2_URL =
-            USER_ROOT_URL + OAUTH2_URL;
 
     public static final String PASSWORD_CHANGE_URL =
             PASSWORD_URL + CHANGE_URL;

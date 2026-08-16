@@ -1,29 +1,28 @@
 package com.mysite.sbb.global.security;
 
 import com.mysite.sbb.domain.user.constant.UserConstraint;
-import com.mysite.sbb.domain.user.entity.UserRole;
 import com.mysite.sbb.global.security.oauth.handler.OAuth2SuccessHandler;
 import com.mysite.sbb.global.security.oauth.service.CustomOAuth2UserService;
-import com.mysite.sbb.global.security.signin.SignInCheckInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig implements WebMvcConfigurer {
     private final CustomOAuth2UserService customOAuth2UserService;
     private final OAuth2SuccessHandler oAuth2SuccessHandler;
-    private final SignInCheckInterceptor signInCheckInterceptor;
     private final Environment env;
 
     @Bean
@@ -31,36 +30,24 @@ public class SecurityConfig implements WebMvcConfigurer {
         return new BCryptPasswordEncoder();
     }
 
-    @Override
-    public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(signInCheckInterceptor)
-                .order(1)
-                .addPathPatterns("/api/**")
-                .excludePathPatterns(
-                        UserConstraint.FULL_LOCAL_SIGN_UP_URL,
-                        UserConstraint.FULL_LOCAL_SIGN_IN_URL,
-                        UserConstraint.FULL_LOCAL_SIGN_OUT_URL);
-    }
-
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) {
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/css/**", "/images/**", "/js/**",
                                 env.getProperty("H2_CONSOLE_PATH") + "/**",
-                                UserConstraint.FULL_LOCAL_SIGN_UP_URL + "/**",
-                                UserConstraint.FULL_LOCAL_SIGN_IN_URL + "/**").permitAll()
-                        .requestMatchers(UserConstraint.USER_ROOT_URL + "/**")
-                        .hasRole(UserRole.ROLE_USER.getRole())
-                        .anyRequest().authenticated()
+                                "/oauth2/authorization/**",
+                                "/login/oauth2/code/**"
+                        ).permitAll()
+                        .anyRequest().permitAll()
                 )
-                .formLogin(form -> form
-                        .loginPage(UserConstraint.FULL_LOCAL_SIGN_IN_URL)
-                        .defaultSuccessUrl("/api/v1/")
-                        .permitAll()
-                )
+                .csrf(AbstractHttpConfigurer::disable)
+                .formLogin(AbstractHttpConfigurer::disable)
                 .oauth2Login(oauth2 -> oauth2
                         .userInfoEndpoint(userInfo -> userInfo
                                 .userService(customOAuth2UserService)
+                        )
+                        .redirectionEndpoint(redirect -> redirect
+                                .baseUri("/login/oauth2/code/*")
                         )
                         .successHandler(oAuth2SuccessHandler)
                 )

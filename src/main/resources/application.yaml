@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: sbb
+
+  # H2 데이터베이스 설정
+  datasource:
+    url: jdbc:h2:~/local
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # H2 웹 콘솔 설정
+  h2:
+    console:
+      enabled: true
+
+  # JPA / Hibernate 설정
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+
+  # Spring Mail (이메일 발송) 설정
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: your_email@gmail.com # 본인 Gmail 주소로 변경
+    password: your_app_password   # 발급받은 Google 앱 비밀번호 16자리 (공백 없이 입력)
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# 로깅 설정
+logging:
+  level:
+    root: INFO
+    com.mysite.sbb: DEBUG
